@@ -4,9 +4,9 @@ If you want to integrate via SMPP your system will need to implement an ESME (cl
 
 We only support SMPP Version 3.4, you can find the original specification here http://opensmpp.org/specs/SMPP_v3_4_Issue1_2.pdf
 
-Through the SMPP bind will only be able to send SMS to your own endpoints, you **cannot** send SMS to endpoints of other EMnify customers or any other mobile subscribers.
+Through the SMPP bind will only be able to send SMS to your own endpoints, you **cannot** send SMS to endpoints of other EMnify customers or any other mobile stations.
 
-Also by default your Endpoints can communicate through SMS by default **only** with your system either through the RestAPI or SMPP, but **cannot** send or receive SMS to/from other endpoints or other mobile subscribers. This keeps your IoT/M2M devices secured from SMS traffic originated by unauthorised parties. 
+Also by default your Endpoints can communicate through SMS by default **only** with your system either through the RestAPI or SMPP, but **cannot** send or receive SMS to/from other endpoints or other mobile stations directly. This keeps your IoT/M2M devices secured from SMS traffic originated by unauthorised parties. 
 
 ## Access to SMPP Server
 
@@ -20,7 +20,11 @@ You can manage your "system_id" and "password" through UI/API or contact our cus
 
 ## MT SMS Flow
 
+For SMS from your application to one of your endpoints you need to submit them via SUBMIT_SM with the MSISDN of the desired endpoint as "destination_address". The "source_address" you may choose as you like, may it be an international MSISDN, short code or alphanumeric string.
+
 ## MO SMS Flow
+
+Any SMS originated on our IoT/M2M devices will be delivered to your ESME via SMPP, this allows you to take full control over the SMS flow and implement your own message routing logic: you may want to forward some message to your applications or forward them to another mobile station via a SMS provider of your choice.
 
 ## Delivery Receipts
 
