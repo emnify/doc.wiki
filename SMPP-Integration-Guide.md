@@ -42,4 +42,4 @@ Our SMSC supports delivery receipts for final status of delivered, failed and ex
 
 # Enquire Link/Keepalive
 
-Our SMSC will respond to ENQUIRE_LINK request from your ESME, also it will send ENQUIRE_LINK requests to your ESME on regular basis to check connection health. Your SMPP client needs to correctly respond with ENQUIRE_LINK_RESP to keep the connection open.
+Our SMSC will respond to ENQUIRE_LINK request from your ESME, also it will send ENQUIRE_LINK requests to your ESME on regular basis to check connection health. Your SMPP client needs to respond with ENQUIRE_LINK_RESP to keep the connection open.
