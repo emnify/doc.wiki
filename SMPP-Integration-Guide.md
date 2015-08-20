@@ -12,6 +12,8 @@ Please configure your ESME to connect to
 
 Our SMPP Server is listening on TCP-Port 2775 for incoming connections form your system. 
 
+You can manage your "system_id" and "password" through UI/API or contact our customer for further assistance at support@emnfiy.com
+
 ## MT SMS Flow
 
 ## MO SMS Flow
