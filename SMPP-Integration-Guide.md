@@ -20,6 +20,8 @@ You can manage your "system_id" and "password" through UI/API or contact our cus
 
 ## MT SMS Flow
 
+![MT SMS Flow](images/smpp_mt_sms_flow.png)
+
 For SMS from your application to one of your endpoints you need to submit them via SUBMIT_SM with the MSISDN of the desired endpoint as "destination_address". The "source_address" you may choose as you like, may it be an international MSISDN, short code or alphanumeric string.
 
 ## MO SMS Flow
