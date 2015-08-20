@@ -14,7 +14,7 @@ Please configure your ESME to connect to
 
 **smpp.emnify.net:2775**
 
-Our SMPP Server is listening on TCP-Port 2775 for incoming connections form your system. 
+Our SMPP Server is listening on TCP-Port 2775 for incoming connections from your system. 
 
 You can manage your "system_id" and "password" through UI/API or contact our customer for further assistance at support@emnfiy.com
 
