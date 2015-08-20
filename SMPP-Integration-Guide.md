@@ -26,6 +26,8 @@ For SMS from your application to one of your endpoints you need to submit them v
 
 ## MO SMS Flow
 
+![MO SMS Flow](images/smpp_mo_sms_flow.png)
+
 Any SMS originated on our IoT/M2M devices will be delivered to your ESME via SMPP, this allows you to take full control over the SMS flow and implement your own message routing logic: you may want to forward some message to your applications or forward them to another mobile station via a SMS provider of your choice.
 
 ## Delivery Receipts
