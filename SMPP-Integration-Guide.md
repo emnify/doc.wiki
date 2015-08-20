@@ -10,7 +10,7 @@ Please configure your ESME to connect to
 
 **smpp.emnify.net:2775**
 
-Our SMPP Server is listening on TCP-Port 2775 for your incoming connections form your system. 
+Our SMPP Server is listening on TCP-Port 2775 for incoming connections form your system. 
 
 ## MT SMS Flow
 
