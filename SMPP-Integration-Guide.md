@@ -6,7 +6,7 @@ We only support SMPP Version 3.4, you can find the original specification here h
 
 Through the SMPP bind will only be able to send SMS to your own endpoints, you **cannot** send SMS to endpoints of other EMnify customers or any other mobile subscribers.
 
-Also by default your Endpoints can communicate via SMS by default **only** with your system either through the RestAPI and SMPP, but **cannot** send SMS to other endpoints or other mobile subscribers. This keeps your IoT/M2M devices secured from SMS traffic originated by unauthorised parties. 
+Also by default your Endpoints can communicate through SMS by default **only** with your system either through the RestAPI and SMPP, but **cannot** send SMS to other endpoints or other mobile subscribers. This keeps your IoT/M2M devices secured from SMS traffic originated by unauthorised parties. 
 
 ## Access to SMPP Server
 
