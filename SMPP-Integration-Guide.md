@@ -4,7 +4,9 @@ If you want to integrate via SMPP your system will need to implement an ESME (cl
 
 We only support SMPP Version 3.4, you can find the original specification here http://opensmpp.org/specs/SMPP_v3_4_Issue1_2.pdf
 
-Through the SMPP bind will only be able to send submit SMS to your own endpoints, you cannot send SMS to endpoints of other EMnify customer or any other mobile subscribers.
+Through the SMPP bind will only be able to send SMS to your own endpoints, you **cannot** send SMS to endpoints of other EMnify customers or any other mobile subscribers.
+
+Also by default your Endpoints can communicate via SMS by default **only** with your system either through the RestAPI and SMPP, but **cannot** send SMS to other endpoints or other mobile subscribers. This keeps your IoT/M2M devices secured from SMS traffic originated by unauthorised parties. 
 
 ## Access to SMPP Server
 
@@ -36,4 +38,4 @@ Our SMSC supports delivery receipts for final status of delivered, failed and ex
 
 # Enquire Link/Keepalive
 
-Our SMSC will respond to ENQUIRE_LINK request from your ESME, also it will send ENQUIRE_LINK requests to your ESME on regular basis to check connection health. Your SMPP client need to correctly respind with ENQUIRE_LINK_RESP to keep the connection open.
+Our SMSC will respond to ENQUIRE_LINK request from your ESME, also it will send ENQUIRE_LINK requests to your ESME on regular basis to check connection health. Your SMPP client needs to correctly respond with ENQUIRE_LINK_RESP to keep the connection open.
