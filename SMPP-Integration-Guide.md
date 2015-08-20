@@ -29,3 +29,7 @@ Our SMSC supports delivery receipts for final status of delivered, failed and ex
 * DELIVER_SM (for delivery of MO SMS and DLR)
 * QUERY_SM
 * CANCEL_SM
+
+# Enquire Link/Keepalive
+
+Our SMSC will respond to ENQUIRE_LINK request from your ESME, also it will send ENQUIRE_LINK requests to your ESME on regular basis to check connection health. Your SMPP client need to correctly respind with ENQUIRE_LINK_RESP to keep the connection open.
