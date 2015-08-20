@@ -28,7 +28,7 @@ Any SMS originated on our IoT/M2M devices will be delivered to your ESME via SMP
 
 ## Delivery Receipts
 
-Our SMSC supports delivery receipts for final status of delivered, failed and expired messages. You need to request delivery receipts by setting parameter "registered_delivery" to value 1 in the SUBMIT_SM command. The SMSC will then generate a DELIVER_SM with esm_class=0x04 and the delivery receipt data, this will include optional parameters "message_state" and "receipted_message_id".
+Our SMSC supports delivery receipts for final status of delivered, failed and expired messages. You need to request delivery receipts by setting parameter "registered_delivery" to value 1 in the SUBMIT_SM command. The SMSC will then generate a DELIVER_SM with esm_class=0x04 and the delivery receipt data, this will include the optional parameters "message_state" and "receipted_message_id".
 
 ## Supported SMPP commands
 
