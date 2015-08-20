@@ -16,4 +16,16 @@ Our SMPP Server is listening on TCP-Port 2775 for incoming connections form your
 
 ## MO SMS Flow
 
+## Delivery Receipts
+
+Our SMSC supports delivery receipts for final status of delivered, failed and expired messages. You need to request delivery receipts setting parameter "registered_delivery" to value 1 in the SUBMIT_SM command. The SMSC will then generate a DELIVER_SM with esm_class=0x04 and the delivery receipt data, this will include optional parameters "message_state" and "receipted_message_id".
+
 ## Supported SMPP commands
+
+* BIND_TRANSCEIVER
+* UNBIND
+* ENQUIRE_LINK
+* SUBMIT_SM (for submission of MT SMS)
+* DELIVER_SM (for delivery of MO SMS and DLR)
+* QUERY_SM
+* CANCEL_SM
