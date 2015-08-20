@@ -6,7 +6,7 @@ If you want to integrate via SMPP your system will need to implement an ESME (cl
 
 We support only SMPP Version 3.4, you can find the original specification here http://opensmpp.org/specs/SMPP_v3_4_Issue1_2.pdf
 
-# Access to SMPP Server
+## Access to SMPP Server
 
 Please configure your ESME to connect to
 
@@ -14,8 +14,8 @@ Please configure your ESME to connect to
 
 Our SMPP Server is listening on TCP-Port 2775 for your incoming connections form your system. 
 
-# MT SMS Flow
+## MT SMS Flow
 
-# MO SMS Flow
+## MO SMS Flow
 
 # Supported SMPP commands
