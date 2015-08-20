@@ -2,7 +2,7 @@ EMnify customers can exchange SMS with their endpoints through 2 different inter
 
 If you want to integrate via SMPP your system will need to implement an ESME (client) and EMnify SMSC will act as server.
 
-We only support SMPP Version 3.4, you can find the original specification here http://opensmpp.org/specs/SMPP_v3_4_Issue1_2.pdf
+We support SMPP Version 3.4, you can find the original specification here http://opensmpp.org/specs/SMPP_v3_4_Issue1_2.pdf
 
 Through the SMPP bind will only be able to send SMS to your own endpoints, you **cannot** send SMS to endpoints of other EMnify customers or any other mobile stations.
 
