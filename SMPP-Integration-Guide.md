@@ -4,6 +4,8 @@ If you want to integrate via SMPP your system will need to implement an ESME (cl
 
 We only support SMPP Version 3.4, you can find the original specification here http://opensmpp.org/specs/SMPP_v3_4_Issue1_2.pdf
 
+Through the SMPP bind will only be able to send submit SMS to your own endpoints, you cannot send SMS to endpoints of other EMnify customer or any other mobile subscribers.
+
 ## Access to SMPP Server
 
 Please configure your ESME to connect to
