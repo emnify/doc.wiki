@@ -4,7 +4,7 @@ If you want to integrate via SMPP your system will need to implement an ESME (cl
 
 We support SMPP Version 3.4, you can find the original specification here http://opensmpp.org/specs/SMPP_v3_4_Issue1_2.pdf
 
-Through the SMPP you bind will only be able to send SMS to your own endpoints, you **cannot** send SMS to endpoints of other EMnify customers or any other mobile stations.
+Through the SMPP bind you will only be able to send SMS to your own endpoints, you **cannot** send SMS to endpoints of other EMnify customers or any other mobile stations.
 
 Also by default your Endpoints can communicate through SMS by default **only** with your system either through the RestAPI or SMPP, but **cannot** send or receive SMS to/from other endpoints or other mobile stations directly. This keeps your IoT/M2M devices secured from SMS traffic originated by unauthorised parties. 
 
