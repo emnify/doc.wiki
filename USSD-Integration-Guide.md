@@ -13,6 +13,10 @@ https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-receiving-mo
 
 The maximum size of a USSD message is 160 bytes. For GSM 7 Bit encoded messages this gives a limit of 182 characters. If you choose UCS2 encoding you will have a maximum of 80 characters available.
 
+## MO USSD Flow
+
+
+
 ## AT Command
 
 On your endpoint device the USSD request is initiated by sending an AT command to your GSM module, the general format is
