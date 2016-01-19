@@ -6,7 +6,7 @@ USSD dialogs are initiated from an endpoint by dialing a USSD code in the form o
 
 ## USSD RestAPI
 
-To integrate USSD with your backend server an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RestAPI Calls towards this URL.The USSD dialog between the endpoint and your application may continue over multiple messages and can be ended by both parties at any time.
+To integrate USSD with your backend server an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RestAPI Calls towards this URL. The USSD dialog between the endpoint and your application may continue over multiple messages and can be ended by both parties at any time.
 
 You can find the details in our updated API Specification at
 https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-receiving-mo-ussd
