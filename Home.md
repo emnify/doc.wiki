@@ -7,6 +7,7 @@ Here you find technical information about EMnify Services and Products.
 * [How to fit a Raspberry Pi with mobile connectivity](https://www.emnify.com/2015/06/18/how-to-fit-a-raspberry-pi-with-mobile-connectivity/)
 * [Arduino sketch for GSM data connection using EMnify SIM](https://github.com/EMnify/doc/blob/master/devices/arduino/GsmWebClient_Sample.ino)
 * [[SMPP Integration Guide]]
+* [[USSD Integration Guide]]
 * [Endpoint Connector for waylay.io](https://github.com/waylayio/Sensors/blob/master/emnifyEndpointConnectivitySensor)
 
 Still not found what you are looking for? We can help you! support@emnify.com 
