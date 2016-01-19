@@ -19,19 +19,18 @@ The maximum size of a USSD message is 160 bytes. For GSM 7 Bit encoded messages 
 
 The format of the JSON body for initial MO message is:
 
-    # USSD-GW -> Business Service
-    { 
-      "ussd-begin" = {
-        "endpoint" = {
-          "id" = 1,
-          "name" = "Your Endpoint"
-        },
-        "message" = {
-          "encoding" = "default", # default is for 7bits GSM, ucs2 is for Unicode
-          "body" = "*101#"
-        },
-        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
-      }
+    {
+    	"ussd-begin": {
+    		"endpoint": {
+    			"id": 1,
+    			"name": "Your Endpoint"
+    		},
+    		"message": {
+    			"encoding": "default",
+    			"body": "*101#"
+    		},
+    		"session-id": "b5136456-d18d-4605-a79d-8464cc9fabc1"
+    	}
     }
 
 The USSD text from/to core network and subscriber’s MS is embedded in the body of the message element.
