@@ -33,75 +33,69 @@ The format of the JSON body for initial MO message is:
     	}
     }
 
-The USSD text from/to core network and subscriber’s MS is embedded in the body of the message element.
-The body may contain multiline text. In this case the new line symbol is escaped by `\n`  
-Example: `Line1\nLine2\nLine3`
+The USSD string from/to core network and subscriber’s MS is embedded in the body of the message element.
+The body may contain multiline text. In this case the new line symbol is escaped by `\n`, e.g. `Line1\nLine2\nLine3`.
 
-The format of the response from the Business Service (and subsequent requests from USSD-GW if any) in case the dialog continues is:
+The format of the response from the application server (and subsequent requests from USSD-GW if any) in case the dialog continues is:
 
-    # Business Service -> USSD-GW
-    { 
-      "ussd-continue" = {
-        "message" = {
-          "encoding" = "default",
-          "body" = "SomeText"
-        }
-      }
+    {
+    	"ussd-continue": {
+    		"message": {
+    			"encoding": "default",
+    			"body": "SomeText"
+    		}
+    	}
     }
 
 In case the dialog ends we have: 
 
-    # Business Service -> USSD-GW
-    { 
-      "ussd-end" = {
-        "message" = {
-          "encoding" = "default",
-          "body" = "SomeText"
-        }
-      }
+    {
+    	"ussd-end": {
+    		"message": {
+    			"encoding": "default",
+    			"body": "SomeText"
+    		}
+    	}
     }
 
-When the dialog is continued we forward the responses from the MS as ussd-continue towards the Business Service as:
+When the dialog is continued we forward the responses from the MS as `ussd-continue` towards the application server as:
 
-    # USSD-GW -> Business Service
-    { 
-      "ussd-continue" = {
-        "endpoint" = {
-          "id" = 1,
-          "name" = "Your Endpoint"
-        },
-        "message" = {
-          "encoding" = "default", # default is for 7bits GSM, ucs2 is for Unicode
-          "body" = "Dialogue continued"
-        },
-        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
-      }
+    {
+    	"ussd-continue": {
+    		"endpoint": {
+    			"id": 1,
+    			"name": "Your Endpoint"
+    		},
+    		"message": {
+    			"encoding": "default",
+    			"body": "Dialogue continued"
+    		},
+    		"session-id": "b5136456-d18d-4605-a79d-8464cc9fabc1"
+    	}
     }
 
 It is possible the USSD response from the MS to be absent. In that case the `message` element is not provided:
 
-    # USSD-GW -> Business Service
-    { 
-      "ussd-continue" = {
-        "endpoint" = {
-          "id" = 1,
-          "name" = "Your Endpoint"
-        },
-        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
-      }
+    {
+    	"ussd-continue": {
+    		"endpoint": {
+    			"id": 1,
+    			"name": "Your Endpoint"
+    		},
+    		"session-id": "b5136456-d18d-4605-a79d-8464cc9fabc1"
+    	}
     }
- 
-When the dialog is terminated abnormally from the MS side the USSD-GW sends an ussd-end message to the Business Service:
 
-    # USSD-GW -> Business Service
-    { 
-      "ussd-end" = {
-        "endpoint" = {
-          "id" = 1,
-          "name" = "Your Endpoint"
-        },
-        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
-      }
+When the dialog is terminated abnormally from the MS side the USSD-GW sends an `ussd-end` message to the application server:
+
+    {
+    	"ussd-end": {
+    		"endpoint": {
+    			"id": 1,
+    			"name": "Your Endpoint"
+    		},
+    		"session-id": "b5136456-d18d-4605-a79d-8464cc9fabc1"
+    	}
     }
 
 ## AT Command
