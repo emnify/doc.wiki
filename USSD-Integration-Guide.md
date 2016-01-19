@@ -15,7 +15,7 @@ The maximum size of a USSD message is 160 bytes. For GSM 7 Bit encoded messages 
 
 ## MO USSD Flow
 
-
+![MO USSD](images/ussd_mo_flow.png)
 
 ## AT Command
 
