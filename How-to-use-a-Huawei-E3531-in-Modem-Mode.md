@@ -4,6 +4,10 @@
 
 Download Raspbian Jassie https://www.raspberrypi.org/downloads/raspbian/ and copy image to your SD card, see https://www.raspberrypi.org/documentation/installation/installing-images/README.md for detailed installation instruction.
 
+## Install needed packages
+
+    apt-get install ppp usb-modeswitch usb-modeswitch-data
+
 ## Add customized usb_modeswitch configuration
 
 Create a file with name "12d1:1f01" in /etc/usb_modeswitch.d with following content
