@@ -20,7 +20,7 @@ Create a file with name "12d1:1f01" in /etc/usb_modeswitch.d with following cont
 
     sudo reboot
 
-## Verify Modem Mode is active now
+## Verifing that the Modem Mode is active now
 
 Run commmand
 
