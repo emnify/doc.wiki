@@ -1,8 +1,8 @@
 # How to use a Huawei E3531 in Modem Mode
 
-## Install RASPBIAN JESSIE
+## Install Raspbian Jessie
 
-Download Raspbian Jassie https://www.raspberrypi.org/downloads/raspbian/ and copy image to your SD card, see https://www.raspberrypi.org/documentation/installation/installing-images/README.md for detailed installation instruction.
+Download Raspbian Jessie https://www.raspberrypi.org/downloads/raspbian/ and copy image to your SD card, see https://www.raspberrypi.org/documentation/installation/installing-images/README.md for detailed installation instruction.
 
 ## Install needed packages
 
