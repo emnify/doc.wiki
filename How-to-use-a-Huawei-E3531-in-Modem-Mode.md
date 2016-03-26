@@ -55,7 +55,7 @@ Create new file 'grps' in /etc/ppp/peers with following content
     persist
     usepeerdns
 
-## Bringing up new interface manually (it will come up automatically on next boot)
+## Bringing up the new interface manually (it will come up automatically on next boot)
 
     ifup gprs
 
