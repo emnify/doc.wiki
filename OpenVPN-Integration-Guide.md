@@ -93,7 +93,7 @@ You will be able to use any network protocolls, e.g. if your device is running a
 
 If you have multiple servers behind your VPN gateway that need to communicate with your mobile device, you can apply masquerading using iptables to hide them behind the single IP address of your VPN client.
 
-First you need to enable IP forwarding on your VPN gateway (if not already active) by editing your /etc/sysctl.conf and set net.ipv4.ip_forward=1, after that load the config with > sudo sysctl -p /etc/sysctl.conf
+First you need to enable IP forwarding on your VPN gateway (if not already active) by editing your /etc/sysctl.conf and set net.ipv4.ip_forward=1, after that load the config with `sudo sysctl -p /etc/sysctl.conf`
 
 After that you need to enable masquerading for the tun interface by running
 
