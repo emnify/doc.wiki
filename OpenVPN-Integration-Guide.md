@@ -71,6 +71,20 @@ The openvpn daemon will log into /var/log/syslog, if everything works it would l
         Jul 12 17:53:57 nginx ovpn-client[3027]: /sbin/route add -net 10.64.0.1 netmask 255.255.255.255 gw 10.64.0.225
         Jul 12 17:53:57 nginx ovpn-client[3027]: /sbin/route add -net 10.x.y.z netmask 255.255.128.0 gw 10.64.0.225
 
+### Finding the static private IP of your VPN client
+
+The EMnify OpenVPN server will allocate a static IP address to the tun interface of your VPN client, this IP will also stay the same when your VPN client is reconnecting or if you move the tunnel to a different machine. So you can use it on your mobile devices to address your application, nevertheless you should never configure the IP directly on your devices, but use a DNS to resolve it.
+
+Once the tunnel is establish you can see that IP address on your tun interface:
+
+ubuntu@openvpn-client:~$ ip a s tun0
+
+        14: tun0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 100
+            link/none 
+            inet 10.64.0.224 peer 10.64.0.225/32 scope global tun0
+
+In this sample the IP address is 10.64.0.224
+
 ### Testing Successfull Data Connectivity
 
 If the VPN tunnel is established successfully you will be able to connect directly to the private IP addresses of your mobile devices.
