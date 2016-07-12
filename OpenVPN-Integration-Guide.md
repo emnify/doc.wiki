@@ -46,8 +46,8 @@ When you log in to the EMnify Portal it will shows this data under the VPN setti
 
 You should keep the credentials.txt file only readable by root and not by other users of your server. You can ensure this with the following commands:
 
-        sudo chown root.root /etc/openvpn/client.conf
-        sudo chmod 600 /etc/openvpn/client.conf
+        sudo chown root.root /etc/openvpn/credentials.txt
+        sudo chmod 600 /etc/openvpn/credentials.txt
 
 ### Starting and Monitoring the OpenVPN connection
 
