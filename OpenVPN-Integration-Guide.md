@@ -18,7 +18,7 @@ Please store that file on your server in the folder /etc/openvpn.
 
 ### Create Credentials for Authentication
 
-In the next steps you need to create a file called **credentials.txt** in the folder /etc/openvpn. You can choose to use your user credentials to authenticate or to use an application token (recommended) if you configure this on a dedicated server.
+In the next steps you need to create a file called **credentials.txt** in the folder /etc/openvpn. You can choose to use your user credentials to authenticate or to use an application token (recommended).
 
 #### Authentication with User Credentials
 
