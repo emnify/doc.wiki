@@ -69,6 +69,24 @@ The openvpn daemon will log into /var/log/syslog, if everything works it would l
 
 ### Testing Successfull Data Connectivity
 
+If the VPN tunnel is established successfully you will be able to connect directly to the private IP addresses of your mobile devices.
+
+For testing you can choose any for your endpoints that as currently an active data session, for log in to the EMnify Portal and select on of your endpoints, in the details you will if it is currently online or not and you will see the IP address it has assigned.
+
+Now will be able to ping that private IP address:
+
+        root@nginx:~# ping 10.x.y.z
+        PING 10.x.y.z (10.x.y.z) 56(84) bytes of data.
+        64 bytes from 10.x.y.z: icmp_req=1 ttl=62 time=72 ms
+        64 bytes from 10.x.y.z: icmp_req=2 ttl=62 time=80 ms
+        64 bytes from 10.x.y.z: icmp_req=3 ttl=62 time=75 ms     
+
+For this to work your device needs to run an IP stack that is responding to ICMP echo request, this might not be the case for embedded devices that do implement only partial IP stack functionality.
+
+You will be able to use any network protocolls, e.g. if your device is running a sshd daemon you would now be able to log into it via ssh.
+
+### Enabling Access for Servers behind the VPN client
+
 ### Technical Details about IP Routing
 
 
