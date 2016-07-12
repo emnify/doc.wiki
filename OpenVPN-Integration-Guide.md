@@ -61,15 +61,15 @@ Now you can start the VPN client by running
 
 The openvpn daemon will log into /var/log/syslog, if everything works it would like this:
 
-        Jul 12 17:53:55 nginx ovpn-client[3027]: Data Channel Encrypt: Cipher 'BF-CBC' initialized with 128 bit key
-        Jul 12 17:53:55 nginx ovpn-client[3027]: Data Channel Encrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
-        Jul 12 17:53:55 nginx ovpn-client[3027]: Control Channel: TLSv1, cipher TLSv1/SSLv3 DHE-RSA-AES256-SHA, 2048 bit RSA
-        Jul 12 17:53:55 nginx ovpn-client[3027]: [openvpn.emnify.net] Peer Connection Initiated with [AF_INET]52.209.x.y:1194
-        Jul 12 17:53:57 nginx ovpn-client[3027]: SENT CONTROL [openvpn.emnify.net]: 'PUSH_REQUEST' (status=1)
-        Jul 12 17:53:57 nginx ovpn-client[3027]: PUSH: Received control message: 'PUSH_REPLY,route 10.64.0.1,topology net30,ping 1,ping-restart 5,route 10.x.y.z 255.255.128.0,ifconfig 10.64.0.224 10.64.0.225'
-        Jul 12 17:53:57 nginx ovpn-client[3027]: TUN/TAP device tun0 opened
-        Jul 12 17:53:57 nginx ovpn-client[3027]: /sbin/route add -net 10.64.0.1 netmask 255.255.255.255 gw 10.64.0.225
-        Jul 12 17:53:57 nginx ovpn-client[3027]: /sbin/route add -net 10.x.y.z netmask 255.255.128.0 gw 10.64.0.225
+        Jul 12 17:53:55 openvpn-client ovpn-client[3027]: Data Channel Encrypt: Cipher 'BF-CBC' initialized with 128 bit key
+        Jul 12 17:53:55 openvpn-client ovpn-client[3027]: Data Channel Encrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
+        Jul 12 17:53:55 openvpn-client ovpn-client[3027]: Control Channel: TLSv1, cipher TLSv1/SSLv3 DHE-RSA-AES256-SHA, 2048 bit RSA
+        Jul 12 17:53:55 openvpn-client ovpn-client[3027]: [openvpn.emnify.net] Peer Connection Initiated with [AF_INET]52.209.x.y:1194
+        Jul 12 17:53:57 openvpn-client ovpn-client[3027]: SENT CONTROL [openvpn.emnify.net]: 'PUSH_REQUEST' (status=1)
+        Jul 12 17:53:57 openvpn-client ovpn-client[3027]: PUSH: Received control message: 'PUSH_REPLY,route 10.64.0.1,topology net30,ping 1,ping-restart 5,route 10.x.y.z 255.255.128.0,ifconfig 10.64.0.224 10.64.0.225'
+        Jul 12 17:53:57 openvpn-client ovpn-client[3027]: TUN/TAP device tun0 opened
+        Jul 12 17:53:57 openvpn-client ovpn-client[3027]: /sbin/route add -net 10.64.0.1 netmask 255.255.255.255 gw 10.64.0.225
+        Jul 12 17:53:57 openvpn-client ovpn-client[3027]: /sbin/route add -net 10.x.y.z netmask 255.255.128.0 gw 10.64.0.225
 
 ### Finding the static private IP of your VPN client
 
@@ -92,7 +92,7 @@ For testing you can choose any for your endpoints that as currently an active da
 
 Now will be able to ping that private IP address:
 
-        root@nginx:~# ping 10.x.y.z
+        root@openvpn-client:~# ping 10.x.y.z
         PING 10.x.y.z (10.x.y.z) 56(84) bytes of data.
         64 bytes from 10.x.y.z: icmp_req=1 ttl=62 time=72 ms
         64 bytes from 10.x.y.z: icmp_req=2 ttl=62 time=80 ms
