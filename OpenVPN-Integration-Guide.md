@@ -27,7 +27,7 @@ The content of the credentials.txt must be just two lines, first line your usern
         username@domain.com
         YourPassword
 
-If you do not want to store your credentials you can also choose to enter them each the VPN tunnel is established, if you prefer that option please comment out the line "auth-user-pass /etc/openvpn/credentials.txt" in the client.conf file.
+If you do not want to store your credentials you can also choose to enter them each time the VPN tunnel is established, if you prefer that option please comment out the line "auth-user-pass /etc/openvpn/credentials.txt" in the client.conf file.
 
 #### Authentication with Application Token
 
