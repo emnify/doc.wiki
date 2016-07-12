@@ -35,7 +35,7 @@ When you run the OpenVPN client on a VPN gateway or application server it is rec
 
 You can create application tokens when you log in to the EMnify Portal, select the "Link" Icon on top/right and then "Create New Application Token". Please Copy+Paste the token into the credentials file.
 
-The content of the would then look like this
+The content of the credentials file would then look like this
 
         orgId
         ApplicationToken
