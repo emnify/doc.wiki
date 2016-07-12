@@ -101,6 +101,4 @@ After that you need to enable masquerading for the tun interface by running
 
 If you want to make this settings persistent you can use the iptables-persistent package.
 
-### Technical Details about IP Routing
-
 
