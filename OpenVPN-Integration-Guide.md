@@ -2,6 +2,8 @@ EMnify customers can create their own Virtual Private Network for their mobile I
 
 The tunnel is established between the EMnify Core Network and the customers VPN gateway or server.
 
+![OpenVPN Network Architecture](images/openvpn_network_arch.png)
+
 Any traffic exchanged with the mobile devices is encrypted before transmitted over the public internet, therefore adding an additional layer of security and privacy. For that **no** VPN software needs to be installed on the device or any configuration changes to be done, the default EMnify APN does also support VPN flows.
 
 ## Setting Up OpenVPN Client on Linux/Ubuntu
