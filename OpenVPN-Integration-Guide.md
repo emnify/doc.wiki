@@ -78,7 +78,6 @@ The EMnify OpenVPN server will allocate a static IP address to the tun interface
 Once the tunnel is establish you can see that IP address on your tun interface:
 
         ubuntu@openvpn-client:~$ ip a s tun0
-
         14: tun0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 100
             link/none 
             inet 10.64.0.224 peer 10.64.0.225/32 scope global tun0
