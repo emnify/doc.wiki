@@ -112,7 +112,7 @@ After that you need to enable masquerading for the tun interface by running
 
         sudo iptables -t nat -A POSTROUTING -o tun0 -j MASQUERADE
 
-You can also forward connections coming to specific ports to an application server behind your VPN gateway by using DNAT, e.g. to forward to an internal HTTP server use:
+You can also forward connections coming to specific ports to an application server behind your VPN gateway by using DNAT, e.g. to forward to an internal HTTP server at IP 192.168.100.21 use:
 
         sudo iptables -t nat -A PREROUTING -i tun0 -p tcp --dport 80 -j DNAT --to-destination 192.168.100.21
 
