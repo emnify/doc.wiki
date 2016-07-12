@@ -12,7 +12,7 @@ Install openvpn package
 
 ### Download and Install VPN Configuration File
 
-Log in with your user account on the EMnify Portal and select the "Link" Icon on top/right. From there you can download a pre-configured configuration file, the filename is **client.conf**
+Log in with your user account on the EMnify Portal and select the "Link" Icon on the top/right. From there you can download a pre-configured configuration file, the filename is **client.conf**
 
 Please store that file on your server in the folder /etc/openvpn.
 
@@ -33,14 +33,33 @@ If you do not want to store your credentials you can also choose to enter them e
 
 When you run the OpenVPN client on a VPN gateway or application server it is recommended to use a dedicated application token. In this case the first line in the credentials.txt file needs to be filled with your EMnify organisation identifier and instead of the password you store the application token.
 
-You can create application tokens when you log in to the EMnify Portal, select the "Link" Icon on top/right and then "Create New Application Token". Please Copy+Paste the token into the credentials file.
+You can create application tokens when you log in to the EMnify Portal, select the "Link" Icon on the top/right and then "Create New Application Token". Please Copy+Paste the token into the credentials file.
 
 The content of the credentials file would then look like this
 
         orgId
         ApplicationToken
 
+When you log in to the EMnify Portal it will shows this data under the VPN settings.
+
 ### Starting and Monitoring the OpenVPN connection
+
+Now you can start the VPN client by running (as root or better use sudo)
+
+        service openvpn start
+
+The openvpn daemon will log into /var/log/syslog, if everything works it would like this:
+
+        Jul 12 17:53:55 nginx ovpn-client[3027]: Data Channel Encrypt: Cipher 'BF-CBC' initialized with 128 bit key
+        Jul 12 17:53:55 nginx ovpn-client[3027]: Data Channel Encrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
+        Jul 12 17:53:55 nginx ovpn-client[3027]: Control Channel: TLSv1, cipher TLSv1/SSLv3 DHE-RSA-AES256-SHA, 2048 bit RSA
+        Jul 12 17:53:55 nginx ovpn-client[3027]: [openvpn.emnify.net] Peer Connection Initiated with [AF_INET]52.209.29.183:1194
+        Jul 12 17:53:56 nginx ntpd[1621]: peers refreshed
+        Jul 12 17:53:57 nginx ovpn-client[3027]: SENT CONTROL [openvpn.emnify.net]: 'PUSH_REQUEST' (status=1)
+        Jul 12 17:53:57 nginx ovpn-client[3027]: PUSH: Received control message: 'PUSH_REPLY,route 8.8.8.8 255.255.255.255,route 10.64.0.1,topology net30,ping 1,ping-restart 5,route 10.x.y.z 255.255.128.0,ifconfig 10.64.0.224 10.64.0.225'
+        Jul 12 17:53:57 nginx ovpn-client[3027]: TUN/TAP device tun0 opened
+        Jul 12 17:53:57 nginx ovpn-client[3027]: /sbin/route add -net 10.64.0.1 netmask 255.255.255.255 gw 10.64.0.225
+        Jul 12 17:53:57 nginx ovpn-client[3027]: /sbin/route add -net 10.x.y.z netmask 255.255.128.0 gw 10.64.0.225
 
 ### Testing Successfull Data Connectivity
 
