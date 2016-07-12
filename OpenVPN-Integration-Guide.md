@@ -8,7 +8,7 @@ Any traffic exchanged with the mobile devices is encrypted before transmitted ov
 
 Install openvpn package
 
-        apt-get install openvpn
+        sudo apt-get install openvpn
 
 ### Download and Install VPN Configuration File
 
@@ -42,11 +42,18 @@ The content of the credentials file would then look like this
 
 When you log in to the EMnify Portal it will shows this data under the VPN settings.
 
+### Protecting the Credentials File
+
+You should keep the credentials.txt file only readable by root and not by other users of your server. You can ensure this with the following commands:
+
+        sudo chown root.root /etc/openvpn/client.conf
+        sudo chmod 600 /etc/openvpn/client.conf
+
 ### Starting and Monitoring the OpenVPN connection
 
-Now you can start the VPN client by running (as root or better use sudo)
+Now you can start the VPN client by running
 
-        service openvpn start
+        sudo service openvpn start
 
 The openvpn daemon will log into /var/log/syslog, if everything works it would like this:
 
@@ -54,7 +61,6 @@ The openvpn daemon will log into /var/log/syslog, if everything works it would l
         Jul 12 17:53:55 nginx ovpn-client[3027]: Data Channel Encrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
         Jul 12 17:53:55 nginx ovpn-client[3027]: Control Channel: TLSv1, cipher TLSv1/SSLv3 DHE-RSA-AES256-SHA, 2048 bit RSA
         Jul 12 17:53:55 nginx ovpn-client[3027]: [openvpn.emnify.net] Peer Connection Initiated with [AF_INET]52.209.29.183:1194
-        Jul 12 17:53:56 nginx ntpd[1621]: peers refreshed
         Jul 12 17:53:57 nginx ovpn-client[3027]: SENT CONTROL [openvpn.emnify.net]: 'PUSH_REQUEST' (status=1)
         Jul 12 17:53:57 nginx ovpn-client[3027]: PUSH: Received control message: 'PUSH_REPLY,route 8.8.8.8 255.255.255.255,route 10.64.0.1,topology net30,ping 1,ping-restart 5,route 10.x.y.z 255.255.128.0,ifconfig 10.64.0.224 10.64.0.225'
         Jul 12 17:53:57 nginx ovpn-client[3027]: TUN/TAP device tun0 opened
