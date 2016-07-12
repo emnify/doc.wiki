@@ -1,4 +1,4 @@
-EMnify customers can create their own Virtual Private Network for their mobile IoT/M2M devices. Data traffic will be exhanged between the devices and the application server through an OpenVPN tunnel, enabling direct communication with the IPs of the mobile devices (no NAT applied).
+EMnify customers can create their own Virtual Private Network for their mobile IoT/M2M devices fitted with EMnify SIMs. Data traffic will be exhanged between the devices and the application server through an OpenVPN tunnel, enabling direct communication with the IPs of the mobile devices (no NAT applied).
 
 The tunnel is established between the EMnify Core Network and the customers VPN gateway or server.
 
