@@ -2,11 +2,23 @@ EMnify supports communication between endpoints and applications over USSD.
 
 USSD stands for “Unstructured Supplementary Service Data” and allows the transport of small data volumes over the signalling channel. It does not need an active data connection nor does it incur SMS costs.
 
-USSD dialogs are initiated from an endpoint by dialing a USSD code in the form of *XXX#, for all existing EMnify customer the USSD codes 100-109 are already preconfigured and they are ready to be used.
+EMnify's USSD Gateway serves subscriber initiated and network initiated USSD requests.
+It supports:
+
+  - Mobile initiated single USSD requests
+  - Mobile initiated multiple USSD requests, including USSD menus
+  - Network initiated single USSD requests
+  - Network initiated multiple USSD requests, including USSD menus
+  - Network initiated single notification USSD notifications
+  - Network initiated multiple notification USSD notifications
+
+
+An USSD dialog between the endpoint and your application may continue over multiple messages. It can be initiated and ended by both parties at any time.
+A mobile initiates an USSD dialog by dialing an USSD code in the form of *XXX#. For all existing EMnify customers the USSD codes 100-109 are already preconfigured and they are ready to be used.
 
 ## USSD RestAPI
 
-To integrate USSD with your backend server an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RestAPI Calls towards this URL. The USSD dialog between the endpoint and your application may continue over multiple messages and can be ended by both parties at any time.
+To integrate USSD with your backend server an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RestAPI Calls towards this URL. 
 
 You can find the details in our updated API Specification at
 https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-receiving-mo-ussd
