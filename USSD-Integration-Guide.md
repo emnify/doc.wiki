@@ -118,7 +118,7 @@ When the dialog is terminated abnormally from the MS side the USSD-GW sends an `
 
 To initiate a network originated (NO) USSD dialog your Business Application sends a HTTP message containing the endpoint-id, the ussd-string and the type of the dialog (request or notification) to the EMnify platform using the REST API. The platform chooses an appropriate USSD-GW and forwards the request to it.
 The chosen USSD-GW node generates a session-id and sends it to the EMnify platform which in turn sends a HTTP successful response containing the session-id to the Business Application.
-Simultaneously the USSD-GW initiates an USSD outgoing dialog with the core network. After that the dialog continues as in the MO case but with the difference of the `ussd-end` messages from the Business Application which in this case are empty. In fact in order to close the dialog the Business Application needs to send only 200 OK without any message body.
+Simultaneously the USSD-GW initiates an USSD outgoing dialog with the core network. After that the dialog continues without EMnify's Platform involvement as in the MO case but with the difference of the `ussd-end` messages from the Business Application which in this case are empty. In fact in order to close the dialog the Business Application needs to send only 200 OK without any message body.
 
 ###Request type messages
 The format of the JSON body for initial network originated dialog is:
