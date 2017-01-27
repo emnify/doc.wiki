@@ -15,12 +15,14 @@ It supports:
 
 An USSD dialog between the endpoint and your application may continue over multiple messages. It can be initiated and ended by both parties at any time.
 A mobile initiates an USSD dialog by dialing an USSD code in the form of *XXX#. For all existing EMnify customers the USSD codes 100-109 are already preconfigured and they are ready to be used.
+A Business Application initiates an USSD dialog by using EMnify's REST API, please have a look at our API Specification at
+https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-sending-ni-ussd
 
 ## USSD RestAPI
 
 To integrate USSD with your backend server an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RestAPI Calls towards this URL. 
 
-You can find the details in our updated API Specification at
+You can find the details in our API Specification at
 https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-receiving-mo-ussd
 
 The maximum size of a USSD message is 160 bytes. For GSM 7 Bit encoded messages this gives a limit of 182 characters. If you choose UCS2 encoding you will have a maximum of 80 characters available.
@@ -46,7 +48,7 @@ The format of the JSON body for initial MO message is:
     }
 
 The USSD string from/to core network and subscriber’s MS is embedded in the body of the message element.
-The body may contain multiline text. In this case the new line symbol is escaped by `\n`, e.g. `Line1\nLine2\nLine3`.
+The body may contain multi-line text. In this case the new line symbol is escaped by `\n`, e.g. `Line1\nLine2\nLine3`.
 
 The format of the response from the application server (and subsequent requests from USSD-GW if any) in case the dialog continues is:
 
@@ -109,6 +111,160 @@ When the dialog is terminated abnormally from the MS side the USSD-GW sends an `
     		"session-id": "b5136456-d18d-4605-a79d-8464cc9fabc1"
     	}
     }
+
+## NO USSD Flow
+
+To initiate a network originated (NO) USSD dialogue your Business Application sends a HTTP message containing the endpoint-id, the ussd-string and the type of the dialogue (request or notification) to the EMnify platform using the REST API. The platform chooses an appropriate USSD-GW and forwards the request to it.
+The chosen USSD-GW node generates a session-id and sends it to the EMnify platform which in turn sends a HTTP successful response containing the session-id to the Business Application.
+Simultaneously the USSD-GW initiates an USSD outgoing dialogue with the VLR. After that the dialogue continues as in the MO case but with the difference of the `ussd-end` messages from the Business Application which in this case are empty. In fact in order to close the dialogue the Business Application needs to send only 200 OK without any message body.
+
+###Request type messages
+The format of the JSON body for initial network originated dialogue is:
+
+    { 
+      "ussd-begin" = {
+        "endpoint" = {
+          "id" = 1
+        },
+        "type" = "request",
+        "message" = {
+          "encoding" = "default",
+          "body" = "Initial message"
+        }
+      }
+    }
+
+The format of the HTTP response from EMnify platform to this initial request is:
+
+    { 
+        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
+    }
+
+Then the subsequent request toward the application are as:
+
+    { 
+      "ussd-continue" = {
+        "endpoint" = {
+          "id" = 1,
+          "name" = "Your endpoint"
+        },
+        "message" = {
+          "encoding" = "default",
+          "body" = "mo response"
+        },
+        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
+      }
+    }
+
+When there is an empty USSD Response we will have:
+
+    { 
+      "ussd-continue" = {
+        "endpoint" = {
+          "id" = 1,
+          "name" = "Your endpoint"
+        },
+        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
+      }
+    }
+  
+If the Business Application wants to continue the dialogue it sends an `ussd-continue` message:
+
+    { 
+      "ussd-continue" = {
+        "message" = {
+          "encoding" = "default",
+          "body" = "sub menu"
+        }
+      }
+    }
+
+In case the dialog ends, the Business Application sends: 
+
+    { 
+      "ussd-end" = {}
+    }
+
+or just a 200 OK without a body.
+
+When the dialog is terminated abnormally from the MS side the USSD-GW sends an `ussd-end` message to the Business Application:
+
+    { 
+      "ussd-end" = {
+        "endpoint" = {
+          "id" = 1,
+          "name" = "Your Endpoint"
+        },
+        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
+      }
+    }
+
+###Notification type messages
+The format of the JSON body for initial NO notification dialogue is:
+
+    { 
+      "ussd-begin" = {
+        "endpoint" = {
+          "id" = 1
+        },
+        "type" = "notification",
+        "message" = {
+          "encoding" = "default",
+          "body" = "Notification message"
+        }
+      }
+    }
+
+The format of the HTTP response from EMnify platform to this initial request is:
+
+    { 
+        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
+    }
+
+Then the subsequent responses from the endpoint are forwarded to the Business Application as HTTP requests with no message inside:
+
+    { 
+      "ussd-continue" = {
+        "endpoint" = {
+          "id" = 1,
+          "name" = "Your endpoint"
+        },
+        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
+      }
+    }
+
+  
+If the Business Application wants to continue the dialogue it sends an `ussd-continue` message:
+
+    { 
+      "ussd-continue" = {
+        "message" = {
+          "encoding" = "default",
+          "body" = "notification message 2"
+        }
+      }
+    }
+
+In case the dialog ends, the Business Application sends: 
+
+    { 
+      "ussd-end" = {}
+    }
+
+or just a 200 OK without a body.
+
+When the dialog is terminated abnormally from the endpoint side the USSD-GW sends an `ussd-end` message to the Business Application:
+
+    { 
+      "ussd-end" = {
+        "endpoint" = {
+          "id" = 1,
+          "name" = "Your Endpoint"
+        },
+        "session-id" = "b5136456-d18d-4605-a79d-8464cc9fabc1"
+      }
+    }
+
 
 ## AT Command
 
