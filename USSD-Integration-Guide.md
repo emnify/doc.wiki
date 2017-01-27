@@ -14,7 +14,9 @@ It supports:
 
 
 An USSD dialog between the endpoint and your application may continue over multiple messages. It can be initiated and ended by both parties at any time.
+
 A mobile initiates an USSD dialog by dialing an USSD code in the form of *XXX#. For all existing EMnify customers the USSD codes 100-109 are already preconfigured and they are ready to be used.
+
 A Business Application initiates an USSD dialog by using EMnify's REST API, please have a look at our API Specification at
 https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-sending-ni-ussd
 
