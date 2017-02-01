@@ -2,11 +2,11 @@ EMnify supports communication between endpoints and applications over USSD.
 
 USSD stands for “Unstructured Supplementary Service Data” and allows the transport of small data volumes over the signalling channel. It does not need an active data connection nor does it incur SMS costs.
 
-EMnify's USSD Gateway serves subscriber initiated and network initiated USSD requests.
+EMnify's USSD Gateway serves subscriber originated and network initiated USSD requests.
 It supports:
 
-  - Mobile initiated single USSD requests
-  - Mobile initiated multiple USSD requests, including USSD menus
+  - Mobile originated single USSD requests
+  - Mobile originated multiple USSD requests, including USSD menus
   - Network initiated single USSD requests
   - Network initiated multiple USSD requests, including USSD menus
   - Network initiated single notification USSD notifications
@@ -15,16 +15,16 @@ It supports:
 
 An USSD dialog between the endpoint and your application may continue over multiple messages. It can be initiated and ended by both parties at any time.
 
-A mobile initiates an USSD dialog by dialing an USSD code in the form of *XXX#. For all existing EMnify customers the USSD codes 100-109 are already preconfigured and they are ready to be used.
+A mobile originates an USSD dialog by dialing an USSD code in the form of *XXX#. For all existing EMnify customers the USSD codes 100-109 are already preconfigured and they are ready to be used.
 
 A Business Application initiates an USSD dialog by using EMnify's REST API, please have a look at our API Specification at
 https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-sending-ni-ussd
 
 ## USSD RestAPI
 
-To integrate USSD with your backend server an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RestAPI Calls towards this URL. 
+To integrate USSD with your Business Application an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RestAPI Calls towards this URL. 
 
-You can find the details in our API Specification at
+You can find the details in our RestFul API Specification at
 https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-receiving-mo-ussd
 
 The maximum size of a USSD message is 160 bytes. For GSM 7 Bit encoded messages this gives a limit of 182 characters. If you choose UCS2 encoding you will have a maximum of 80 characters available.
@@ -52,7 +52,7 @@ The format of the JSON body for initial MO message is:
 The USSD string from/to core network and subscriber’s MS is embedded in the body of the message element.
 The body may contain multi-line text. In this case the new line symbol is escaped by `\n`, e.g. `Line1\nLine2\nLine3`.
 
-The format of the response from the application server (and subsequent requests from USSD-GW if any) in case the dialog continues is:
+The format of the response from the application server (and subsequent requests from USSD Gateway if any) in case the dialog continues is:
 
     {
     	"ussd-continue": {
@@ -102,7 +102,7 @@ It is possible the USSD response from the MS to be absent. In that case the `mes
     	}
     }
 
-When the dialog is terminated abnormally from the MS side the USSD-GW sends an `ussd-end` message to the application server:
+When the dialog is terminated abnormally from the MS side the USSD Gateway sends an `ussd-end` message to the application server:
 
     {
     	"ussd-end": {
@@ -114,14 +114,14 @@ When the dialog is terminated abnormally from the MS side the USSD-GW sends an `
     	}
     }
 
-## NO USSD Flow
+## NI USSD Flow
 
-To initiate a network originated (NO) USSD dialog your Business Application sends a HTTP message containing the endpoint-id, the ussd-string and the type of the dialog (request or notification) to the EMnify platform using the REST API. The platform chooses an appropriate USSD-GW and forwards the request to it.
-The chosen USSD-GW node generates a session-id and sends it to the EMnify platform which in turn sends a HTTP successful response containing the session-id to the Business Application.
-Simultaneously the USSD-GW initiates an USSD outgoing dialog with the core network. After that the dialog continues without EMnify's Platform involvement as in the MO case but with the difference of the `ussd-end` messages from the Business Application which in this case are empty. In fact in order to close the dialog the Business Application needs to send only 200 OK without any message body.
+To initiate NI USSD dialog your Business Application sends a HTTP message containing the endpoint-id, the ussd-string and the type of the dialog (request or notification) to the EMnify platform using the RESTFul API. The platform chooses an appropriate USSD Gateway and forwards the request to it.
+The chosen USSD Gateway generates a session-id and forwards it to the EMnify platform which in turn sends a HTTP successful response containing the session-id to the Business Application.
+Simultaneously, the USSD Gateway initiates an USSD outgoing dialog with the core network. After that the dialog continues without EMnify's Platform involvement as in the MO case but with the difference of the `ussd-end` messages from the Business Application which in this case are empty. In fact, in order to close the dialog the Business Application needs to send only 200 OK without any message body.
 
 ###Request type messages
-The format of the JSON body for initial network originated dialog is:
+The format of the JSON body for initial NI USSD dialog is:
 
     { 
       "ussd-begin" = {
@@ -158,7 +158,7 @@ Then the subsequent request toward the application are as:
       }
     }
 
-When there is an empty USSD Response we will have:
+When there is an empty USSD response we will have:
 
     { 
       "ussd-continue" = {
@@ -189,7 +189,7 @@ In case the dialog ends, the Business Application sends:
 
 or just a 200 OK without a body.
 
-When the dialog is terminated abnormally from the MS side the USSD-GW sends an `ussd-end` message to the Business Application:
+When the dialog is terminated abnormally from the MS side the USSD Gateway sends an `ussd-end` message to the Business Application:
 
     { 
       "ussd-end" = {
@@ -202,7 +202,7 @@ When the dialog is terminated abnormally from the MS side the USSD-GW sends an `
     }
 
 ###Notification type messages
-The format of the JSON body for initial NO notification dialog is:
+The format of the JSON body for initial NI USSD notification dialog is:
 
     { 
       "ussd-begin" = {
@@ -255,7 +255,7 @@ In case the dialog ends, the Business Application sends:
 
 or just a 200 OK without a body.
 
-When the dialog is terminated abnormally from the endpoint side the USSD-GW sends an `ussd-end` message to the Business Application:
+When the dialog is terminated abnormally from the endpoint side the USSD Gateway sends an `ussd-end` message to the Business Application:
 
     { 
       "ussd-end" = {
