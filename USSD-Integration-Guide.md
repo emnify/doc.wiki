@@ -15,16 +15,16 @@ It supports:
 
 An USSD dialog between the endpoint and your application may continue over multiple messages. It can be initiated and ended by both parties at any time.
 
-A mobile originates an USSD dialog by dialing an USSD code in the form of *XXX#. For all existing EMnify customers the USSD codes 100-109 are already preconfigured and they are ready to be used.
+An endpoint device originates an USSD dialog by dialing an USSD code in the form of *XXX#. For all existing EMnify customers the USSD codes 100-109 are already pre-configured and they are ready to be used.
 
-A Business Application initiates an USSD dialog by using EMnify's REST API, please have a look at our API Specification at
+A Business Application initiates an USSD dialog by using EMnify's RESTful API, please have a look at our API Specification at
 https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-sending-ni-ussd
 
-## USSD RestAPI
+## USSD RESTful API
 
-To integrate USSD with your Business Application an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RestAPI Calls towards this URL. 
+To integrate USSD with your Business Application an API Callback URL needs to be configured in the corresponding service profile, USSD requests will be delivered as RESTful API Calls towards this URL. 
 
-You can find the details in our RestFul API Specification at
+You can find the details in our RESTful API Specification at
 https://cdn.emnify.net/api/doc/EMnify-API-collapsible.html#endpoint-receiving-mo-ussd
 
 The maximum size of a USSD message is 160 bytes. For GSM 7 Bit encoded messages this gives a limit of 182 characters. If you choose UCS2 encoding you will have a maximum of 80 characters available.
@@ -116,7 +116,7 @@ When the dialog is terminated abnormally from the MS side the USSD Gateway sends
 
 ## NI USSD Flow
 
-To initiate NI USSD dialog your Business Application sends a HTTP message containing the endpoint-id, the ussd-string and the type of the dialog (request or notification) to the EMnify platform using the RESTFul API. The platform chooses an appropriate USSD Gateway and forwards the request to it.
+To initiate NI USSD dialog your Business Application sends a HTTP message containing the endpoint-id, the ussd-string and the type of the dialog (request or notification) to the EMnify platform using the RESTful API. The platform chooses an appropriate USSD Gateway and forwards the request to it.
 The chosen USSD Gateway generates a session-id and forwards it to the EMnify platform which in turn sends a HTTP successful response containing the session-id to the Business Application.
 Simultaneously, the USSD Gateway initiates an USSD outgoing dialog with the core network. After that the dialog continues without EMnify's Platform involvement as in the MO case but with the difference of the `ussd-end` messages from the Business Application which in this case are empty. In fact, in order to close the dialog the Business Application needs to send only 200 OK without any message body.
 
