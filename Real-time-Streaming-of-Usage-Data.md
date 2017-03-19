@@ -31,6 +31,59 @@ If want to remove a data stream permanently please use the remove icon on the ri
 
 You can create up to 3 data stream that will run in parallel, e.g. you can have a stream going to your monitoring system or data analytics platform and one to S3 for archiving at the same time.
 
+## EDS native JSON format
+
+If you choose to implement the EMnify API on your server then EDS will post data with the following JSON object:
+
+    {
+    	"cost": 0.00558275,
+    	"id": 174321498,
+    	"operator": {
+    		"id": 4,
+		"name": "EPlus",
+		"country": {
+			"id": 74,
+			"name": "Germany"
+		}
+	},
+	"organisation": {
+		"id": 399921,
+		"name": "Test"
+	},
+	"tariff": {
+		"ratezone": {
+			"id": 83,
+			"name": "Europe_I"
+		},
+		"id": 64,
+		"name": "Global Pro I"
+	},
+	"traffic_type": {
+		"id": 5,
+		"name": "Data"
+	},
+	"endpoint": {
+		"id": 8392037
+	},
+	"imsi": "901430999910777",
+	"volume": {
+		"rx": 0.0138,
+		"tx": 0.008531,
+		"total": 0.022331
+	},
+	"start_timestamp": "2017-03-19 21:06:33",
+	"sim": {
+		"iccid": "8988303000000011085",
+		"id": 233746
+	},
+	"currency": {
+		"symbol": "",
+		"code": "EUR",
+		"id": 1
+	},
+	"end_timestamp": "2017-03-19 21:21:23"
+    }
+
 ## Using EDS with keen.io
 
 keen.io offers APIs for streaming, analyzing, and embedding rich data (http://www.keen.io) and integrates nicely with EDS.
