@@ -19,9 +19,9 @@ To configure a new data stream please perform the following actions:
 * check "Stream historic data" if you want to have past data send to your server, in this case the system will send you data up to 20 days old and it may take some time to catch up with live data
 * click "Add Data Stream"
 
-The new data stream will instantly become active and you can monitor its status on the info panel.
+The new data stream will instantly become active and you can monitor its status on the info panel, the column "last result status" shows you the HTTP status code from the remote site. This should be 200 (OK) under normal condition, if the receiving part is down or the configuration is valid it will show 5XX errors.
 
-At any time you can pause stream (e.g. if you want to take down the receiving server for maintenance) and resume once convenient by using the action buttons right to your the stream info.
+At any time you can pause a stream (e.g. if you want to take down the receiving server for maintenance) and resume once convenient by using the action buttons right to your the stream info.
 
 If want to remove a data stream permanently please use the remove icon on the right, you will be asked to confirm this action.
 
