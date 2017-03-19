@@ -6,6 +6,8 @@ You can create up to 3 data streams.
 
 Please log into your EUI account and click on the "link" icon on the right/top corner, from there you have access to the data streams panel.
 
+![EDS Add Data Stream](images/eds_add_data_stream.png)
+
 To configure a new data stream please perform the following actions:
 
 * click on the action button "Add Data Stream"
@@ -18,6 +20,8 @@ To configure a new data stream please perform the following actions:
 * depending on the API type further API keys and configuration parameters may be required (see below for configuration of the different integrations)
 * check "Stream historic data" if you want to have past data send to your server, in this case the system will send you data up to 20 days old and it may take some time to catch up with live data
 * click "Add Data Stream"
+
+![EDS Data Streams Panel](images/eds_data_streams_panel.png)
 
 The new data stream will instantly become active and you can monitor its status on the info panel, the column "last result status" shows you the HTTP status code from the remote site. This should be 200 (OK) under normal condition, if the receiving part is down or the configuration is valid it will show 5XX errors.
 
