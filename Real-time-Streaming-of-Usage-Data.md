@@ -21,8 +21,8 @@ To configure a new data stream please perform the following actions:
 
 The new data stream will instantly become active and you can monitor its status on the info panel, the column "last result status" shows you the HTTP status code from the remote site. This should be 200 (OK) under normal condition, if the receiving part is down or the configuration is valid it will show 5XX errors.
 
-At any time you can pause a stream (e.g. if you want to take down the receiving server for maintenance) and resume once convenient by using the action buttons right to your the stream info.
+At any time you can pause a stream (e.g. if you want to take down the receiving server for maintenance) and resume once convenient by using the action buttons right to the stream info.
 
 If want to remove a data stream permanently please use the remove icon on the right, you will be asked to confirm this action.
 
-You can create up to 3 data stream that will run in parallel, e.g. you can have a stream to your monitoring or data analytics and one to S3 for archiving at the same time.
+You can create up to 3 data stream that will run in parallel, e.g. you can have a stream going to your monitoring system or data analytics platform and one to S3 for archiving at the same time.
