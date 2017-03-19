@@ -93,6 +93,10 @@ You can get EDS running with keen.io in minutes to run your first queries and bu
 * Create a keen.io user account
 * Create a new project, e.g. "EMnify Usage Data Stream"
 * In the project settings go to "Access" to find your project id and write key
+![EDS keen.io access data ](images/eds_keenio_access_data.png)
 * Logon to the EUI and add a keen.io stream
+![EDS keen.io add stream ](images/eds_keenio_add_data_stream.png)
 
 Shortly after the stream is created you will see first data arriving, which you can on keen.io on the "streams" tab. There choose data collection "EMnifyUsageData" and click on "Last 10 Events Streamed".
+
+![EDS keen.io add stream ](images/eds_keenio_event_stream_status.png)
