@@ -84,7 +84,9 @@ If you choose to implement the EMnify API on your server then EDS will post data
 	"end_timestamp": "2017-03-19 21:21:23"
     }
 
-## Using EDS with keen.io
+## Integrations with external services
+
+### keen.io
 
 keen.io offers APIs for streaming, analyzing, and embedding rich data (http://www.keen.io) and integrates nicely with EDS.
 
@@ -100,3 +102,16 @@ You can get EDS running with keen.io in minutes to run your first queries and bu
 Shortly after the stream is created you will see first data arriving, which you can on keen.io on the "streams" tab. There choose data collection "EMnifyUsageData" and click on "Last 10 Events Streamed".
 
 ![EDS keen.io add stream ](images/eds_keenio_event_stream_status.png)
+
+### DataDog
+
+* integration is available, documentation to follow shortly
+
+### AWS Kinesis
+
+* integration is available, documentation to follow shortly
+
+### AWS S3
+
+* integration is available, documentation to follow shortly
+
