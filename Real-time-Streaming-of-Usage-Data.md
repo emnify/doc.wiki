@@ -4,7 +4,7 @@ You can create up to 3 data streams.
 
 ## Configuration of EDS
 
-Please log into your EUI account and click on the "link" icon on the right/top corner, from there you have access to the data streams panel.
+Please log in to your EUI account and click on the "link" icon on the right/top corner, from there you have access to the data streams panel.
 
 ![EDS Add Data Stream](images/eds_add_data_stream.png)
 
