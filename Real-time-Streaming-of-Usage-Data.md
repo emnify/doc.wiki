@@ -36,9 +36,9 @@ You can create up to 3 data stream that will run in parallel, e.g. you can have 
 If you choose to implement the EMnify API on your server then EDS will post data with the following JSON object:
 
     {
-    	"cost": 0.00558275,
-    	"id": 174321498,
-    	"operator": {
+	"cost": 0.00558275,
+	"id": 174321498,
+	"operator": {
     		"id": 4,
 		"name": "EPlus",
 		"country": {
