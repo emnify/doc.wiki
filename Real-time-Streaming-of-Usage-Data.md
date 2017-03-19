@@ -1,0 +1,28 @@
+The EMnify Data Streamer (EDS) allows you to receive a real-time data stream with the usage data of your endpoints and SIMs on your server or push the data to one of the pre-integrated cloud services such as keen.io, DataDog, AWS Kinesis or AWS S3.
+
+You can create up to 3 data streams, which can use the different or the API connector.
+
+## Configuration of EDS
+
+Please log into your EUI account and click on the "link" icon on the right/top corner, from there you have access to the data streams panel.
+
+To configure a new data stream please perform the following actions:
+
+* click on the action button "Add Data Stream"
+* choose the API type, which can be
+    * EMnify API
+    * keen.io
+    * DataDog
+    * AWS Kinesis
+    * AWS S3
+* depending on the API type further API keys and configuration parameters may be required (see below for configuration of the different integrations)
+* check "Stream historic data" if you want to have past data send to your server, in this case the system will send you data up to 2 days and there may take some time to catch up with live data
+* click "Add Data Stream"
+
+The new data stream will instantly become active and you monitor its status on the info panel.
+
+At any time you can pause stream (e.g. if you want to take the receiving server down for maintenance) and resume once convenient by using the action buttons right to your the stream info.
+
+If want to remove the data stream permanently please use the remove icon on the right, you will be asked to confirm this action.
+
+You can create up to 3 data stream that will run in parallel, e.g. you can have a stream to your monitoring or data analytics and one to S3 for archiving at the same time.
