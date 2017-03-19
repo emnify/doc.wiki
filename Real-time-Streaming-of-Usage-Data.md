@@ -30,3 +30,69 @@ At any time you can pause a stream (e.g. if you want to take down the receiving 
 If want to remove a data stream permanently please use the remove icon on the right, you will be asked to confirm this action.
 
 You can create up to 3 data stream that will run in parallel, e.g. you can have a stream going to your monitoring system or data analytics platform and one to S3 for archiving at the same time.
+
+## EDS native JSON format
+
+If you choose to implement the EMnify API on your server then EDS will post data with the following JSON object:
+
+    {
+	"cost": 0.00558275,
+	"id": 174321498,
+	"operator": {
+    		"id": 4,
+		"name": "EPlus",
+		"country": {
+			"id": 74,
+			"name": "Germany"
+		}
+	},
+	"organisation": {
+		"id": 399921,
+		"name": "Test"
+	},
+	"tariff": {
+		"ratezone": {
+			"id": 83,
+			"name": "Europe_I"
+		},
+		"id": 64,
+		"name": "Global Pro I"
+	},
+	"traffic_type": {
+		"id": 5,
+		"name": "Data"
+	},
+	"endpoint": {
+		"id": 8392037
+	},
+	"imsi": "901430999910777",
+	"volume": {
+		"rx": 0.0138,
+		"tx": 0.008531,
+		"total": 0.022331
+	},
+	"start_timestamp": "2017-03-19 21:06:33",
+	"sim": {
+		"iccid": "8988303000000011085",
+		"id": 233746
+	},
+	"currency": {
+		"symbol": "",
+		"code": "EUR",
+		"id": 1
+	},
+	"end_timestamp": "2017-03-19 21:21:23"
+    }
+
+## Using EDS with keen.io
+
+keen.io offers APIs for streaming, analyzing, and embedding rich data (http://www.keen.io) and integrates nicely with EDS.
+
+You can get EDS running with keen.io in minutes to run your first queries and build dasboard, following steps are required:
+
+* Create a keen.io user account
+* Create a new project, e.g. "EMnify Usage Data Stream"
+* In the project settings go to "Access" to find your project id and write key
+* Logon to the EUI and add a keen.io stream
+
+Shortly after the stream is created you will see first data arriving, which you can on keen.io on the "streams" tab. There choose data collection "EMnifyUsageData" and click on "Last 10 Events Streamed".
