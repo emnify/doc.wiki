@@ -16,7 +16,7 @@ To configure a new data stream please perform the following actions:
     * AWS Kinesis
     * AWS S3
 * depending on the API type further API keys and configuration parameters may be required (see below for configuration of the different integrations)
-* check "Stream historic data" if you want to have past data send to your server, in this case the system will send you data up to 2 days and there may take some time to catch up with live data
+* check "Stream historic data" if you want to have past data send to your server, in this case the system will send you data up to 20 days old and it may take some time to catch up with live data
 * click "Add Data Stream"
 
 The new data stream will instantly become active and you can monitor its status on the info panel.
