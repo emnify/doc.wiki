@@ -123,7 +123,13 @@ Following metrics are provided
 
 ### AWS Kinesis
 
-* integration is available, documentation to follow shortly
+* Log on to your AWS account
+* Switch to region "eu-west-1"
+* Go to "Kinesis" and create a new stream, call it "EMnifyUsageData"
+* Go to "IAM" and create a new user limited to Kinesis server and that stream
+    * you will need to create and store the Access Key and Secret Key
+* Log on to EUI and add a Kinesis Data Stream
+![EDS Kinesis add stream ](images/eds_kinesis_add_data_stream.png)
 
 ### AWS S3
 
