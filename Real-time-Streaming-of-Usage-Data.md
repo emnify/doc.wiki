@@ -131,7 +131,18 @@ Following metrics are provided
 * Log on to EUI and add a Kinesis Data Stream
 ![EDS Kinesis add stream ](images/eds_kinesis_add_data_stream.png)
 
+Currently only region "eu-west-1" is supported by EDS.
+
 ### AWS S3
 
-* integration is available, documentation to follow shortly
+* Log on to your AWS account
+* Go to "S3" and create a new bucket
+* Go to "IAM" and create a new user limited to that S3 bucket
+    * you will need to create and store the Access Key and Secret Key
+* Log on to EUI and add a S3 Data Stream
+![EDS S3 add stream ](images/eds_s3_add_data_stream.png)
+
+Shortly after the stream is created you will see CVS files arriving in your S3 bucket.
+
+![EDS S3 bucket](images/eds_s3_bucket_sample.png)
 
