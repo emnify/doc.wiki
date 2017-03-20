@@ -96,7 +96,7 @@ You can get EDS running with keen.io in minutes to run your first queries and bu
 * Create a new project, e.g. "EMnify Usage Data Stream"
 * In the project settings go to "Access" to find your project id and write key
 ![EDS keen.io access data ](images/eds_keenio_access_data.png)
-* Logon to the EUI and add a keen.io stream
+* Log on to the EUI and add a keen.io stream
 ![EDS keen.io add stream ](images/eds_keenio_add_data_stream.png)
 
 Shortly after the stream is created you will see first data arriving, which you can on keen.io on the "streams" tab. There choose data collection "EMnifyUsageData" and click on "Last 10 Events Streamed".
@@ -105,7 +105,21 @@ Shortly after the stream is created you will see first data arriving, which you 
 
 ### DataDog
 
-* integration is available, documentation to follow shortly
+DataDog provides real-time performance monitoring (https://www.datadoghq.com). In conjunction with EDS it allows you to collect and analyse metrics about the usage of your endpoints and SIM cards, you can create dashboards and trigger alerts on certain situations.
+
+* Create a DataDog user account
+* Go to "Integrations" and "APIs" from the left navbar and generate a new Application Key
+* Log on to the EUI and add a DataDog stream
+![EDS DataDog add stream ](images/eds_datadog_add_data_stream.png)
+
+Shortly after the stream is created you will see first data arriving, in the DataDog explorer you can check the incoming data and then you can start to create dashboards.
+
+Following metrics are provided
+
+* endpoint.volume
+* endpoint.volume_tx
+* endpoint.volume_rx
+* endpoint.cost
 
 ### AWS Kinesis
 
