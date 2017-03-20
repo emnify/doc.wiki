@@ -1,5 +1,7 @@
 The EMnify Data Streamer (EDS) allows you to receive real-time data streams with usage data of your endpoints and SIMs on your server or to push the data to one of the pre-integrated cloud services such as keen.io, DataDog, AWS Kinesis or AWS S3.
 
+![EDS Overview](images/eds_overview.png)
+
 You can create up to 3 data streams.
 
 ## Configuration of EDS
@@ -131,7 +133,18 @@ Following metrics are provided
 * Log on to EUI and add a Kinesis Data Stream
 ![EDS Kinesis add stream ](images/eds_kinesis_add_data_stream.png)
 
+Currently only region "eu-west-1" is supported by EDS.
+
 ### AWS S3
 
-* integration is available, documentation to follow shortly
+* Log on to your AWS account
+* Go to "S3" and create a new bucket
+* Go to "IAM" and create a new user limited to that S3 bucket
+    * you will need to create and store the Access Key and Secret Key
+* Log on to EUI and add a S3 Data Stream
+![EDS S3 add stream ](images/eds_s3_add_data_stream.png)
+
+Shortly after the stream is created you will see CVS files arriving in your S3 bucket.
+
+![EDS S3 bucket](images/eds_s3_bucket_sample.png)
 
