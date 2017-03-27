@@ -92,7 +92,7 @@ If you choose to implement the EMnify API on your server then EDS will post data
 
 keen.io offers APIs for streaming, analyzing, and embedding rich data (http://www.keen.io) and integrates nicely with EDS.
 
-You can get EDS running with keen.io in minutes to run your first queries and build dasboard, following steps are required:
+You can get EDS running with keen.io in minutes to run your first queries and build dashboards, following steps are required:
 
 * Create a keen.io user account
 * Create a new project, e.g. "EMnify Usage Data Stream"
@@ -101,7 +101,7 @@ You can get EDS running with keen.io in minutes to run your first queries and bu
 * Log on to the EUI and add a keen.io stream
 ![EDS keen.io add stream ](images/eds_keenio_add_data_stream.png)
 
-Shortly after the stream is created you will see first data arriving, which you can on keen.io on the "streams" tab. There choose data collection "EMnifyUsageData" and click on "Last 10 Events Streamed".
+Shortly after the stream is created you will see first data arriving, which you can explore on keen.io on the "streams" tab. There choose data collection "EMnifyUsageData" and click on "Last 10 Events Streamed".
 
 ![EDS keen.io add stream ](images/eds_keenio_event_stream_status.png)
 
@@ -144,7 +144,7 @@ Currently only region "eu-west-1" is supported by EDS.
 * Log on to EUI and add a S3 Data Stream
 ![EDS S3 add stream ](images/eds_s3_add_data_stream.png)
 
-Shortly after the stream is created you will see CVS files arriving in your S3 bucket.
+Shortly after the stream is created you will see CSV files arriving in your S3 bucket.
 
 ![EDS S3 bucket](images/eds_s3_bucket_sample.png)
 
