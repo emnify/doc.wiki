@@ -211,13 +211,20 @@ keen.io offers APIs for streaming, analyzing, and embedding rich data (http://ww
 You can get EDS running with keen.io in minutes to run your first queries and build dashboards, following steps are required:
 
 * Create a keen.io user account
-* Create a new project, e.g. "EMnify Usage Data Stream"
+* Create a new project, e.g. "EMnify Data Stream"
 * In the project settings go to "Access" to find your project id and write key
 ![EDS keen.io access data ](images/eds_keenio_access_data.png)
 * Log on to the EUI and add a keen.io stream
 ![EDS keen.io add stream ](images/eds_keenio_add_data_stream.png)
 
-Shortly after the stream is created you will see first data arriving, which you can explore on keen.io on the "streams" tab. There choose data collection "EMnifyUsageData" and click on "Last 10 Events Streamed".
+Shortly after the stream is created you will see first data arriving, which you can explore on keen.io on the "streams" tab.
+
+Depending on the stream type there will be appearing two streams:
+
+* EMnifyEventData
+* EMnifyUsageData
+
+You choose the data collection, e.g. "EMnifyUsageData" and click on "Last 10 Events Streamed" to see the live data coming in.
 
 ![EDS keen.io add stream ](images/eds_keenio_event_stream_status.png)
 
