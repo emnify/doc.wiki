@@ -42,7 +42,7 @@ If want to remove a data stream permanently please use the remove icon on the ri
 
 You can create up to 3 data stream that will run in parallel, e.g. you can have a stream going to your monitoring system or data analytics platform and one to S3 for archiving at the same time.
 
-## EDS  JSON format
+## JSON format
 
 If you choose to implement the EMnify API on your server then EDS will post data with the following JSON object:
 
