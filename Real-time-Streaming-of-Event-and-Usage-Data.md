@@ -1,6 +1,6 @@
 The EMnify Data Streamer (EDS) allows you to receive real-time data streams with event and usage data of your endpoints and SIMs on your server or to push the data to one of the pre-integrated cloud services such as keen.io, DataDog, AWS Kinesis or AWS S3.
 
-![EDS Overview](images/eds_overview.png)
+![EDS Overview](images/eds_v2_overview.png)
 
 You can create up to 3 data streams.
 
