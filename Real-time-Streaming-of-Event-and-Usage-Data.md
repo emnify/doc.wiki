@@ -219,7 +219,7 @@ You can get EDS running with keen.io in minutes to run your first queries and bu
 
 Shortly after the stream is created you will see first data arriving, which you can explore on keen.io on the "streams" tab.
 
-Depending on the stream type there will be appearing two streams:
+Depending on the stream type you selected there will one or two streams appear with the following names:
 
 * EMnifyEventData
 * EMnifyUsageData
