@@ -42,9 +42,101 @@ If want to remove a data stream permanently please use the remove icon on the ri
 
 You can create up to 3 data stream that will run in parallel, e.g. you can have a stream going to your monitoring system or data analytics platform and one to S3 for archiving at the same time.
 
-## EDS native JSON format
+## EDS  JSON format
 
 If you choose to implement the EMnify API on your server then EDS will post data with the following JSON object:
+
+### Event Data
+
+{
+	"sim": {
+    "iccid": "8988303001234567890",
+		"id": "938921"
+	},
+	"alert": 0,
+	"organisation": {
+		"name": "Demo Company",
+		"id": 839921
+	},
+	"event_type": {
+		"id": 3,
+		"description": "Create PDP Context"
+	},
+	"description": "New PDP Context successfully activated with SGSN CP=10.99.99.82, DP=10.99.99.82.",
+	"event_source": {
+		"name": "Network",
+		"id": 0
+	},
+	"detail": {
+		"country": {
+			"iso_code": "de",
+			"country_code": "49",
+			"name": "Germany",
+			"id": 74,
+			"mcc": "262"
+		},
+		"pdp_context": {
+			"sgsn_data_plane_ip_address": "10.99.99.82",
+			"rac": null,
+			"sac": null,
+			"rat_type": null,
+			"pdp_context_id": "39844983",
+			"imsi": "90143012345678912345",
+			"lac": null,
+			"ci": null,
+			"rx_teid": "8265583",
+			"sgsn_control_plane_ip_address": "10.99.99.82",
+			"tunnel_created": "2017-08-24T09:16:30",
+			"imeisv": null,
+			"apn": "test",
+			"tx_teid_data_plane": 1,
+			"ue_ip_address": "100.64.0.190",
+			"ggsn_data_plane_ip_address": "10.99.99.81",
+			"mcc": "262",
+			"nsapi": 0,
+			"gtp_version": "1",
+			"ggsn_control_plane_ip_address": "10.99.99.81",
+			"mnc": "01",
+			"tx_teid_control_plane": 1
+		},
+		"name": "T-Mobile",
+		"id": 2
+	},
+	"timestamp": "2017-08-24 09:16:30",
+	"event_severity": {
+		"id": 0,
+		"description": "INFO"
+	},
+	"id": 846,
+	"endpoint": {
+		"name": "GPS Tracker",
+		"id": "1239921"
+	}
+}
+
+#### Event Types
+
+| Id            | Description                       |
+|:--------------|:----------------------------------|
+|             0 | Generic                           |
+|             1 | Update location                   |
+|             2 | Update GPRS location              |
+|             3 | Create PDP Context                |
+|             4 | Update PDP Context                |
+|             5 | Delete PDP Context                |
+|             6 | User authentication failed        |
+|             7 | Application authentication failed |
+|             8 | SIM activation                    |
+|             9 | SIM suspension                    |
+|            10 | SIM deletion                      |
+|            11 | Endpoint blocked                  |
+|            12 | Organisation blocked              |
+|            13 | Support Access                    |
+|            14 | Multi-factor Authentication       |
+|            15 | SMS API Callback                  |
+
+
+### Usage Data
 
     {
 	"cost": 0.00558275,
