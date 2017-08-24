@@ -49,7 +49,7 @@ If you choose to implement the EMnify API on your server then EDS will post data
 ### Event Data
 
     {
-      "sim": {
+    	"sim": {
     		"iccid": "8988303001234567890",
     		"id": "938921"
     	},
