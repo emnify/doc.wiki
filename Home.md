@@ -10,7 +10,7 @@ Here you find technical information about EMnify Services and Products.
 * [[USSD Integration Guide]]
 * [[OpenVPN Integration Guide for Linux]]
 * [[OpenVPN Integration Guide for Windows]]
-* [[Real-time Streaming of Usage Data]]
+* [[Real-time Streaming of Event and Usage Data]]
 * [Endpoint Connector for waylay.io](https://github.com/waylayio/Sensors/blob/master/emnifyEndpointConnectivitySensor)
 
 Still not found what you are looking for? We can help you! support@emnify.com 
