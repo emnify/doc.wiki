@@ -50,8 +50,8 @@ If you choose to implement the EMnify API on your server then EDS will post data
 
     {
       "sim": {
-        "iccid": "8988303001234567890",
-        "id": "938921"
+    		"iccid": "8988303001234567890",
+    		"id": "938921"
     	},
     	"alert": 0,
     	"organisation": {
