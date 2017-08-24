@@ -49,9 +49,9 @@ If you choose to implement the EMnify API on your server then EDS will post data
 ### Event Data
 
     {
-    	"sim": {
+      "sim": {
         "iccid": "8988303001234567890",
-    		"id": "938921"
+        "id": "938921"
     	},
     	"alert": 0,
     	"organisation": {
@@ -139,52 +139,52 @@ If you choose to implement the EMnify API on your server then EDS will post data
 ### Usage Data
 
     {
-	"cost": 0.00558275,
-	"id": 174321498,
-	"operator": {
-    		"id": 4,
-		"name": "EPlus",
-		"country": {
-			"id": 74,
-			"name": "Germany"
-		}
-	},
-	"organisation": {
-		"id": 399921,
-		"name": "Test"
-	},
-	"tariff": {
-		"ratezone": {
-			"id": 83,
-			"name": "Europe_I"
-		},
-		"id": 64,
-		"name": "Global Pro I"
-	},
-	"traffic_type": {
-		"id": 5,
-		"name": "Data"
-	},
-	"endpoint": {
-		"id": 8392037
-	},
-	"imsi": "901430999910777",
-	"volume": {
-		"rx": 0.0138,
-		"tx": 0.008531,
-		"total": 0.022331
-	},
-	"start_timestamp": "2017-03-19 21:06:33",
-	"sim": {
-		"iccid": "8988303000000011085",
-		"id": 233746
-	},
-	"currency": {
-		"symbol": "",
-		"code": "EUR",
-		"id": 1
-	},
-	"end_timestamp": "2017-03-19 21:21:23"
+    	"cost": 0.00558275,
+    	"id": 174321498,
+    	"operator": {
+        		"id": 4,
+    		"name": "EPlus",
+    		"country": {
+    			"id": 74,
+    			"name": "Germany"
+    		}
+    	},
+    	"organisation": {
+    		"id": 399921,
+    		"name": "Test"
+    	},
+    	"tariff": {
+    		"ratezone": {
+    			"id": 83,
+    			"name": "Europe_I"
+    		},
+    		"id": 64,
+    		"name": "Global Pro I"
+    	},
+    	"traffic_type": {
+    		"id": 5,
+    		"name": "Data"
+    	},
+    	"endpoint": {
+    		"id": 8392037
+    	},
+    	"imsi": "901430999910777",
+    	"volume": {
+    		"rx": 0.0138,
+    		"tx": 0.008531,
+    		"total": 0.022331
+    	},
+    	"start_timestamp": "2017-03-19 21:06:33",
+    	"sim": {
+    		"iccid": "8988303000000011085",
+    		"id": 233746
+    	},
+    	"currency": {
+    		"symbol": "",
+    		"code": "EUR",
+    		"id": 1
+    	},
+    	"end_timestamp": "2017-03-19 21:21:23"
     }
 
 ## Integrations with external services
