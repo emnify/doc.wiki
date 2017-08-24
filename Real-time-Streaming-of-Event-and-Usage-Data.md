@@ -135,6 +135,21 @@ If you choose to implement the EMnify API on your server then EDS will post data
 |            14 | Multi-factor Authentication       |
 |            15 | SMS API Callback                  |
 
+#### Severity Levels
+
+| Id            | Description                       |
+|:--------------|:----------------------------------|
+|             0 | INFO                              |
+|             1 | WARN                              |
+|             2 | CRITICAL                          |
+
+#### Event Source
+
+| Id            | Description                       |
+|:--------------|:----------------------------------|
+|             0 | Network                           |
+|             1 | Policy Control                    |
+|             2 | API                               |
 
 ### Usage Data
 
