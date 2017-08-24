@@ -269,6 +269,9 @@ Currently only region "eu-west-1" is supported by EDS.
 * Log on to EUI and add a S3 Data Stream
 ![EDS S3 add stream ](images/eds_s3_add_data_stream.png)
 
-Shortly after the stream is created you will see CSV files arriving in your S3 bucket.
+Shortly after the stream is created you will see CSV files arriving in your S3 bucket:
+
+* Filename format **events_YYYYMMDD_HHmmss.csv** will be used for event data
+* Filename format **cdr_YYYYMMDD_HHmmss.csv** will be used for usage data
 
 ![EDS S3 bucket](images/eds_s3_bucket_sample.png)
