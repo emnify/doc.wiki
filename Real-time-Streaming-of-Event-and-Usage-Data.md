@@ -207,9 +207,9 @@ If you choose to implement the EMnify API on your server then EDS will post data
 | Property               | Description                                   |
 |:-----------------------|:----------------------------------------------|
 | id                     | Unique identifier of this transaction         |
-| cost                   | Cost calculation of reports traffic volume    |
+| cost                   | Cost calculation of reported traffic volume   |
 | endpoint.id            | Unique identifier of endpoint                 |
-| endpoint.name          | Name of Endpoint .                            |
+| endpoint.name          | Name of endpoint                              |
 | organisation.id        | Unique identifier of organisation             |
 | organisation.name      | Name of organisation                          |
 | operator.id            | Unique identifier of visited operator         |
