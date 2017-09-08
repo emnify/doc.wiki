@@ -202,6 +202,17 @@ If you choose to implement the EMnify API on your server then EDS will post data
     	"end_timestamp": "2017-03-19 21:21:23"
     }
 
+### Usage Data Properties
+
+| Property      | Description                                   |
+|:--------------|:----------------------------------------------|
+| id            | Unique identifier for that CDR                |
+| cost          | Cost calculation of reports traffic volume    |
+| operator.id   | Unique identifier of visited operator         |
+| operator.name | Name of that mobile operator                  |
+| operator.country.id  | Unique identifier of visited country   |
+| operator.country.name  | Name of visited country   |
+
 ## Integrations with external services
 
 ### keen.io
