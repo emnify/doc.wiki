@@ -208,6 +208,8 @@ If you choose to implement the EMnify API on your server then EDS will post data
 |:-----------------------|:----------------------------------------------|
 | id                     | Unique identifier of this transaction         |
 | cost                   | Cost calculation of reports traffic volume    |
+| endpoint.id            | Unique identifier of endpoint                 |
+| endpoint.name          | Name of Endpoint .                            |
 | organisation.id        | Unique identifier of organisation             |
 | organisation.name      | Name of organisation                          |
 | operator.id            | Unique identifier of visited operator         |
@@ -218,6 +220,8 @@ If you choose to implement the EMnify API on your server then EDS will post data
 | tariff.name            | Name of Tariff                                |
 | tariff.ratezone.id     | Unique identifier of applied ratezone         |
 | tariff.ratezone.name   | Name of Ratezone                              |
+| traffic_type.id        | Unique identifier of traffic type             |
+| traffic_type.name      | Name of traffic type                          |
 
 
 
