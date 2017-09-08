@@ -210,9 +210,11 @@ If you choose to implement the EMnify API on your server then EDS will post data
 | cost                   | Cost calculation of reported traffic volume   |
 | start_timestamp        | Start time of traffic measurement             |
 | end_timestamp          | End time of traffic measurement               |
+| volume.rx              | Downstream traffic (MB) received by the endpoint   |
+| volume.tx              | Upstream traffic (MB) received by the endpoint     |
+| volume.total           | Total traffic consumed                        |
 | imsi                   | Currently used IMSI                           |
 | endpoint.id            | Unique identifier of endpoint                 |
-| endpoint.name          | Name of endpoint                              |
 | organisation.id        | Unique identifier of organisation             |
 | organisation.name      | Name of organisation                          |
 | operator.id            | Unique identifier of visited operator         |
