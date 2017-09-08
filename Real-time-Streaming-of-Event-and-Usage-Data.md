@@ -232,8 +232,6 @@ If you choose to implement the EMnify API on your server then EDS will post data
 | traffic_type.id        | Numeric | Unique identifier of traffic type                  |
 | traffic_type.name      | String  | Name of traffic type                               |
 
-
-
 ## Integrations with external services
 
 ### keen.io
