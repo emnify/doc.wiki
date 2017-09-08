@@ -208,6 +208,9 @@ If you choose to implement the EMnify API on your server then EDS will post data
 |:-----------------------|:----------------------------------------------|
 | id                     | Unique identifier of this transaction         |
 | cost                   | Cost calculation of reported traffic volume   |
+| start_timestamp        | Start time of traffic measurement             |
+| end_timestamp          | End time of traffic measurement               |
+| imsi                   | Currently used IMSI                           |
 | endpoint.id            | Unique identifier of endpoint                 |
 | endpoint.name          | Name of endpoint                              |
 | organisation.id        | Unique identifier of organisation             |
