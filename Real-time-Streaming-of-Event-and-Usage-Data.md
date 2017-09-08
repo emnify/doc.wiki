@@ -204,29 +204,33 @@ If you choose to implement the EMnify API on your server then EDS will post data
 
 ### Usage Data Properties
 
-| Property               | Description                                   |
-|:-----------------------|:----------------------------------------------|
-| id                     | Unique identifier of this transaction         |
-| cost                   | Cost calculation of reported traffic volume   |
-| start_timestamp        | Start time of traffic measurement             |
-| end_timestamp          | End time of traffic measurement               |
-| volume.rx              | Downstream traffic (MB) received by the endpoint   |
-| volume.tx              | Upstream traffic (MB) received by the endpoint     |
-| volume.total           | Total traffic consumed                        |
-| imsi                   | Currently used IMSI                           |
-| endpoint.id            | Unique identifier of endpoint                 |
-| organisation.id        | Unique identifier of organisation             |
-| organisation.name      | Name of organisation                          |
-| operator.id            | Unique identifier of visited operator         |
-| operator.name          | Name of that mobile operator                  |
-| operator.country.id    | Unique identifier of visited country          |
-| operator.country.name  | Name of visited country                       |
-| tariff.id              | Unique identifier of applied tariff           |
-| tariff.name            | Name of Tariff                                |
-| tariff.ratezone.id     | Unique identifier of applied ratezone         |
-| tariff.ratezone.name   | Name of Ratezone                              |
-| traffic_type.id        | Unique identifier of traffic type             |
-| traffic_type.name      | Name of traffic type                          |
+| Property               | Format        | Description                                 |
+|:-----------------------|:--------------|:--------------------------------------------|
+| id                     | Numeric                            | Unique identifier of this transaction       |
+| cost                   | Number with up to 6 decimal places | Cost calculation of reported traffic volume |
+| currency.id            | Numeric       | Unique identifier of currency of indicated cost    |
+| currency.code          | ISO 4217      | Currency Code                      |
+| start_timestamp        | UTC Timestamp | Start time of traffic measurement                  |
+| end_timestamp          | UTC Timestamp | End time of traffic measurement                    |
+| volume.rx              | Number with up to 6 decimal places | Downstream traffic (MB) received by the endpoint   |
+| volume.tx              | Number with up to 6 decimal places | Upstream traffic (MB) send by the endpoint     |
+| volume.total           | Number with up to 6 decimal places | Total traffic consumed                   |
+| imsi                   | 15 digits numeric string                 | Currently used IMSI                      |
+| endpoint.id            | Numeric | Unique identifier of endpoint                                             |
+| sim.id                 | Numeric | Unique identifier of SIM                                                  |
+| sim.iccid              | 19 digits numeric string | ICCID of SIM                                       |
+| organisation.id        | Numeric | Unique identifier of organisation                  |
+| organisation.name      | String  | Name of organisation                               |
+| operator.id            | Numeric | Unique identifier of visited operator              |
+| operator.name          | String  | Name of that mobile operator                       |
+| operator.country.id    | Numeric | Unique identifier of visited country               |
+| operator.country.name  | String  | Name of visited country                            |
+| tariff.id              | Numeric | Unique identifier of applied tariff                |
+| tariff.name            | String  | Name of Tariff                                     |
+| tariff.ratezone.id     | Numeric | Unique identifier of applied ratezone              |
+| tariff.ratezone.name   | String  | Name of Ratezone                                   |
+| traffic_type.id        | Numeric | Unique identifier of traffic type                  |
+| traffic_type.name      | String  | Name of traffic type                               |
 
 
 
