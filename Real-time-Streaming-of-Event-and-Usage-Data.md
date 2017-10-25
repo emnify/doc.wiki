@@ -48,6 +48,79 @@ If you choose to implement the EMnify API on your server then EDS will post data
 
 ### Event Data
 
+#### Generic Event Data
+
+Following properties are included in **all** events:
+
+| Property               | Format        | Description                                        |
+|:-----------------------|:--------------|:---------------------------------------------------|
+| id                     | Numeric       | Unique identifier of this event, if multiple events with same id are received (e.g. due to transmission errors) these should be treated by the receiver as duplicates  |
+| timestamp              | Timestamp     | Date/time when this event happend                  |
+| event_type             | Nested Object | Type of the event, see below for details               |
+| event_severity         | Nested Object | Severity of the event, see below for details      |
+| event_source           | Nested Object | Source of the event, see below for details         |
+| alert                  | boolean       | Event is a candidate to be alerted to an user      |
+| description            | String        | Humand read-able description of the event          |
+
+#### Endpoint or SIM related Event Data
+
+Events types related to specific SIMs or Endpoints include always the following properties:
+
+ Property               | Format        | Description                                         |
+|:-----------------------|:--------------|:---------------------------------------------------|
+| imsi                   | Nested Object | Details of IMSI, see below for details (in a multi-IMSI 
+| sim                    | Nested Object | Details of SIM, see below for details (in case of multi-IMSI configuration multiple different IMSIs may be reported for the same SIM)                      |   
+| endpoint               | Nested Object | Details of Endpoint, see below for details         |
+
+#### IMSI
+
+#### SIM
+
+#### Endpoint
+
+#### Event Types
+
+| Id            | Description                       |
+|:--------------|:----------------------------------|
+|             0 | Generic                           |
+|             1 | Update location                   |
+|             2 | Update GPRS location              |
+|             3 | Create PDP Context                |
+|             4 | Update PDP Context                |
+|             5 | Delete PDP Context                |
+|             6 | User authentication failed        |
+|             7 | Application authentication failed |
+|             8 | SIM activation                    |
+|             9 | SIM suspension                    |
+|            10 | SIM deletion                      |
+|            11 | Endpoint blocked                  |
+|            12 | Organisation blocked              |
+|            13 | Support Access                    |
+|            14 | Multi-factor Authentication       |
+|            15 | SMS API Callback                  |
+
+#### Severity Levels
+
+| Id            | Description                       |
+|:--------------|:----------------------------------|
+|             0 | INFO                              |
+|             1 | WARN                              |
+|             2 | CRITICAL                          |
+
+#### Event Source
+
+| Id            | Description                       |
+|:--------------|:----------------------------------|
+|             0 | Network                           |
+|             1 | Policy Control                    |
+|             2 | API                               |
+
+#### Sample Event Data
+
+##### Update Location Event Sample
+
+##### Create PDP Context Event Sample
+
     {
     	"sim": {
     		"iccid": "8988303001234567890",
@@ -114,42 +187,7 @@ If you choose to implement the EMnify API on your server then EDS will post data
     	}
     }
 
-#### Event Types
-
-| Id            | Description                       |
-|:--------------|:----------------------------------|
-|             0 | Generic                           |
-|             1 | Update location                   |
-|             2 | Update GPRS location              |
-|             3 | Create PDP Context                |
-|             4 | Update PDP Context                |
-|             5 | Delete PDP Context                |
-|             6 | User authentication failed        |
-|             7 | Application authentication failed |
-|             8 | SIM activation                    |
-|             9 | SIM suspension                    |
-|            10 | SIM deletion                      |
-|            11 | Endpoint blocked                  |
-|            12 | Organisation blocked              |
-|            13 | Support Access                    |
-|            14 | Multi-factor Authentication       |
-|            15 | SMS API Callback                  |
-
-#### Severity Levels
-
-| Id            | Description                       |
-|:--------------|:----------------------------------|
-|             0 | INFO                              |
-|             1 | WARN                              |
-|             2 | CRITICAL                          |
-
-#### Event Source
-
-| Id            | Description                       |
-|:--------------|:----------------------------------|
-|             0 | Network                           |
-|             1 | Policy Control                    |
-|             2 | API                               |
+##### Delete PDP Context Event Sample
 
 ### Usage Data
 
