@@ -55,28 +55,82 @@ Following properties are included in **all** events:
 | Property               | Format        | Description                                        |
 |:-----------------------|:--------------|:---------------------------------------------------|
 | id                     | Numeric       | Unique identifier of this event, if multiple events with same id are received (e.g. due to transmission errors) these should be treated by the receiver as duplicates  |
-| timestamp              | Timestamp     | Date/time when this event happend                  |
-| event_type             | Nested Object | Type of the event, see below for details               |
-| event_severity         | Nested Object | Severity of the event, see below for details      |
+| timestamp              | Timestamp     | Date/time when this event happened                 |
+| event_type             | Nested Object | Type of the event, see below for details           |
+| event_severity         | Nested Object | Severity of the event, see below for details       |
 | event_source           | Nested Object | Source of the event, see below for details         |
-| alert                  | boolean       | Event is a candidate to be alerted to an user      |
-| description            | String        | Humand read-able description of the event          |
+| organisation           | Nested Object | Organisation associated with this event, see below for details               |
+| alert                  | Boolean       | Event is a candidate to be alerted to an user      |
+| description            | String        | Human readable description of the event           |
 
-#### Endpoint or SIM related Event Data
+#### Optional Properties
 
-Events types related to specific SIMs or Endpoints include always the following properties:
+Event types related to specific SIMs or Endpoints or User include the following **additional** properties:
 
- Property               | Format        | Description                                         |
+| Property               | Format        | Description                                         |
 |:-----------------------|:--------------|:---------------------------------------------------|
 | imsi                   | Nested Object | Details of IMSI, see below for details (in a multi-IMSI 
 | sim                    | Nested Object | Details of SIM, see below for details (in case of multi-IMSI configuration multiple different IMSIs may be reported for the same SIM)                      |   
 | endpoint               | Nested Object | Details of Endpoint, see below for details         |
 
-#### IMSI
 
-#### SIM
+#### Additional data depending on Event Type
 
-#### Endpoint
+Where available the data streamer will send additional details, which are depending on the specific event type. This data is added in a nested object called "detail" and will include information on the actual used mobile network operator and country.
+
+#### Details Object
+
+| Property               | Format        | Description                                        |
+|:-----------------------|:--------------|:---------------------------------------------------|
+| id                     | Numeric       | Unique identifier of the actual used mobile network operator |
+| name                   | String        | Name of the mobile network operator                |
+| country                | Nested Object | Country of mobile network operator                 |
+| country.id             | Numeric       | Unique identifier of the country                   |
+| country.name           | String        | Name of country                                    |
+| country.country_code   | String        | Country code                                       |
+| country.mcc            | String        | Mobile Country Code (MCC)                          |
+| country.iso_code       | String        | ISO code                                           |
+
+#### Organisation Object
+
+| Property               | Format        | Description                                        |
+|:-----------------------|:--------------|:---------------------------------------------------|
+| id                     | Numeric       | Unique identifier of this organisation             |
+| name                   | String        | Name of Organisation                               |
+
+#### User Object
+
+| Property               | Format        | Description                                        |
+|:-----------------------|:--------------|:---------------------------------------------------|
+| id                     | Numeric       | Unique identifier of this user                     |
+| username               | String        | Username e.g. email address                        |
+| name                   | String        | Realname of user                                   |
+
+#### IMSI Object
+
+| Property               | Format        | Description                                        |
+|:-----------------------|:--------------|:---------------------------------------------------|
+| id                     | Numeric       | Unique identifier of this IMSI                     |
+| imsi                   | String        | International mobile subscriber identity (IMSI)    |
+| import_date            | Timestamp     | Date/Time this IMSI was provisioned                |
+
+#### SIM Object
+
+| Property               | Format        | Description                                        |
+|:-----------------------|:--------------|:---------------------------------------------------|
+| id                     | Numeric       | Unique identifier of this SIM                      |
+| iccid                  | String        | Integrated Circuit Card identifier (ICCID) *without* checksum digit             |
+| production_date        | Timestamp     | Date/Time this SIM chip was produced                |
+
+#### Endpoint Object
+
+| Property               | Format        | Description                                        |
+|:-----------------------|:--------------|:---------------------------------------------------|
+| id                     | Numeric       | Unique identifier of this Endpoint                 |
+| name                   | String        | Configured name of this endpoint                   |
+| ip_address             | String        | IP Address assigned to this Endpoint               |
+| tags                   | String        | Tags assigned to this Endpooint                    |
+| imei                   | String        | International mobile equipment identity (IMEI)     |
 
 #### Event Types
 
@@ -118,6 +172,65 @@ Events types related to specific SIMs or Endpoints include always the following 
 #### Sample Event Data
 
 ##### Update Location Event Sample
+
+	{
+		"id": 201370709,
+		"alert": false,
+		"description": "New location received from VLR for IMSI='90143012345678912345', now attached to VLR='491720013095'.",
+		"timestamp": "2017-10-26T07:28:00.000+0000",
+		"event_type": {
+			"id": 1,
+			"description": "Update location"
+		},
+		"event_source": {
+			"id": 0,
+			"description": "Network"
+		},
+		"event_severity": {
+			"id": 0,
+			"description": "Info"
+		},
+		"organisation": {
+			"id": 839921,
+			"name": "Demo Company"
+		},
+		"endpoint": {
+			"id": 8638726,
+			"name": "GPS Tracker",
+			"ip_address": "100.96.234.249",
+			"tags": null,
+			"imei": "3577620833012201"
+		},
+		"imsi": {
+			"id": 205672,
+			"imsi": "90143012345678912345",
+			"import_date": "2016-12-27T10:09:23.000+0000"
+		},
+		"sim": {
+			"id": 274887,
+			"iccid": "8988303001234567890",
+			"production_date": "2016-12-27T10:09:23.000+0000"
+		},
+		"detail": {
+			"id": 3,
+			"name": "Vodafone",
+			"country": {
+				"id": 74,
+				"name": "Germany",
+				"country_code": "49",
+				"mcc": "262",
+				"iso_code": "de"
+			},
+			"tapcode": [{
+				"id": 2,
+				"tapcode": "DEUD2"
+			}],
+			"mnc": [{
+				"id": 3,
+				"mnc": "02"
+			}]
+		}
+	}
 
 ##### Create PDP Context Event Sample
 
@@ -163,7 +276,7 @@ Events types related to specific SIMs or Endpoints include always the following 
     			"imeisv": null,
     			"apn": "test",
     			"tx_teid_data_plane": 1,
-    			"ue_ip_address": "100.64.0.190",
+    			"ue_ip_address": "10.194.50.63",
     			"ggsn_data_plane_ip_address": "10.99.99.81",
     			"mcc": "262",
     			"nsapi": 0,
@@ -189,7 +302,120 @@ Events types related to specific SIMs or Endpoints include always the following 
 
 ##### Delete PDP Context Event Sample
 
+	{
+		"id": 201370702,
+		"alert": false,
+		"description": "PDP Context deleted.",
+		"timestamp": "2017-10-26T07:27:59.000+0000",
+		"event_type": {
+			"id": 5,
+			"description": "Delete PDP Context"
+		},
+		"event_source": {
+			"id": 0,
+			"description": "Network"
+		},
+		"event_severity": {
+			"id": 0,
+			"description": "Info"
+		},
+		"organisation": {
+			"id": 839921,
+			"name": "Demo Company"
+		},
+		"endpoint": {
+			"id": 8427408,
+			"name": "GPS Tracker",
+			"ip_address": "10.194.50.63",
+			"tags": null,
+			"imei": "8988303001234567890"
+		},
+		"imsi": {
+			"id": 372566,
+			"imsi": "90143012345678912345",
+			"import_date": "2017-03-15T21:46:01.000+0000"
+		},
+		"sim": {
+			"id": 319318,
+			"iccid": "8988303001234567890",
+			"production_date": "2017-03-15T21:46:01.000+0000"
+		},
+		"detail": {
+			"id": 48,
+			"name": "SFR Cegetel",
+			"country": {
+				"id": 68,
+				"name": "France",
+				"country_code": "33",
+				"mcc": "208",
+				"iso_code": "fr"
+			}
+		}
+	}
+
+##### User authentication failed Event Sample
+	
+	{
+		"id": 201388127,
+		"alert": false,
+		"description": "Failed authentication request from 'user@company.com', Reason: Invalid password from IP 9.9.9.9",
+		"timestamp": "2017-10-26T07:42:00.000+0000",
+		"event_type": {
+			"id": 6,
+			"description": "User authentication failed"
+		},
+		"event_source": {
+			"id": 2,
+			"description": "API"
+		},
+		"event_severity": {
+			"id": 1,
+			"description": "Warn"
+		},
+		"organisation": {
+			"id": 839921,
+			"name": "Demo Company"
+		},
+		"user": {
+			"id": 84993,
+			"username": "user@company.com",
+			"name": "Scott Tiger"
+		}
+	}
+
 ### Usage Data
+
+#### Usage Data Properties
+
+| Property               | Format        | Description                                 |
+|:-----------------------|:--------------|:--------------------------------------------|
+| id                     | Numeric                            | Unique identifier of this transaction       |
+| cost                   | Number with up to 6 decimal places | Cost calculation of reported traffic volume |
+| currency.id            | Numeric       | Unique identifier of currency of indicated cost    |
+| currency.code          | ISO 4217      | Currency Code                      |
+| start_timestamp        | UTC Timestamp | Start time of traffic measurement                  |
+| end_timestamp          | UTC Timestamp | End time of traffic measurement                    |
+| volume.rx              | Number with up to 6 decimal places | Downstream traffic (MB) received by the endpoint   |
+| volume.tx              | Number with up to 6 decimal places | Upstream traffic (MB) send by the endpoint     |
+| volume.total           | Number with up to 6 decimal places | Total traffic consumed                   |
+| imsi                   | 15 digits numeric string                 | Currently used IMSI                      |
+| endpoint.id            | Numeric | Unique identifier of endpoint                                             |
+| sim.id                 | Numeric | Unique identifier of SIM                                                  |
+| sim.iccid              | 19 digits numeric string | ICCID of SIM                                       |
+| organisation.id        | Numeric | Unique identifier of organisation                  |
+| organisation.name      | String  | Name of organisation                               |
+| operator.id            | Numeric | Unique identifier of visited operator              |
+| operator.name          | String  | Name of that mobile operator                       |
+| operator.country.id    | Numeric | Unique identifier of visited country               |
+| operator.country.name  | String  | Name of visited country                            |
+| tariff.id              | Numeric | Unique identifier of applied tariff                |
+| tariff.name            | String  | Name of Tariff                                     |
+| tariff.ratezone.id     | Numeric | Unique identifier of applied ratezone              |
+| tariff.ratezone.name   | String  | Name of Ratezone                                   |
+| traffic_type.id        | Numeric | Unique identifier of traffic type                  |
+| traffic_type.name      | String  | Name of traffic type                               |
+
+#### Usage Data JSON Sample
 
     {
     	"cost": 0.00558275,
@@ -240,35 +466,6 @@ Events types related to specific SIMs or Endpoints include always the following 
     	"end_timestamp": "2017-03-19 21:21:23"
     }
 
-### Usage Data Properties
-
-| Property               | Format        | Description                                 |
-|:-----------------------|:--------------|:--------------------------------------------|
-| id                     | Numeric                            | Unique identifier of this transaction       |
-| cost                   | Number with up to 6 decimal places | Cost calculation of reported traffic volume |
-| currency.id            | Numeric       | Unique identifier of currency of indicated cost    |
-| currency.code          | ISO 4217      | Currency Code                      |
-| start_timestamp        | UTC Timestamp | Start time of traffic measurement                  |
-| end_timestamp          | UTC Timestamp | End time of traffic measurement                    |
-| volume.rx              | Number with up to 6 decimal places | Downstream traffic (MB) received by the endpoint   |
-| volume.tx              | Number with up to 6 decimal places | Upstream traffic (MB) send by the endpoint     |
-| volume.total           | Number with up to 6 decimal places | Total traffic consumed                   |
-| imsi                   | 15 digits numeric string                 | Currently used IMSI                      |
-| endpoint.id            | Numeric | Unique identifier of endpoint                                             |
-| sim.id                 | Numeric | Unique identifier of SIM                                                  |
-| sim.iccid              | 19 digits numeric string | ICCID of SIM                                       |
-| organisation.id        | Numeric | Unique identifier of organisation                  |
-| organisation.name      | String  | Name of organisation                               |
-| operator.id            | Numeric | Unique identifier of visited operator              |
-| operator.name          | String  | Name of that mobile operator                       |
-| operator.country.id    | Numeric | Unique identifier of visited country               |
-| operator.country.name  | String  | Name of visited country                            |
-| tariff.id              | Numeric | Unique identifier of applied tariff                |
-| tariff.name            | String  | Name of Tariff                                     |
-| tariff.ratezone.id     | Numeric | Unique identifier of applied ratezone              |
-| tariff.ratezone.name   | String  | Name of Ratezone                                   |
-| traffic_type.id        | Numeric | Unique identifier of traffic type                  |
-| traffic_type.name      | String  | Name of traffic type                               |
 
 ## Integrations with external services
 
