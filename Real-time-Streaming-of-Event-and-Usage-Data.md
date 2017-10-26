@@ -528,6 +528,7 @@ Currently only region "eu-west-1" is supported by EDS.
 ### AWS S3
 
 * Log on to your AWS account
+* Switch to region "eu-west-1"
 * Go to "S3" and create a new bucket
 * Go to "IAM" and create a new user limited to that S3 bucket
     * you will need to create and store the Access Key and Secret Key
