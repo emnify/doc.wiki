@@ -120,7 +120,7 @@ Where available the data streamer will send additional details, which are depend
 |:-----------------------|:--------------|:---------------------------------------------------|
 | id                     | Numeric       | Unique identifier of this SIM                      |
 | iccid                  | String        | Integrated Circuit Card identifier (ICCID) *without* checksum digit             |
-| msisdn                 | Numeric       | MSISDN                                              |
+| msisdn                 | String        | MSISDN                                              |
 | production_date        | Timestamp     | Date/Time this SIM chip was produced                |
 
 #### Endpoint Object
