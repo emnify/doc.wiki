@@ -90,6 +90,38 @@ Where available the data streamer will send additional details, which are depend
 | country.country_code   | String        | Country code                                       |
 | country.mcc            | String        | Mobile Country Code (MCC)                          |
 | country.iso_code       | String        | ISO code                                           |
+| pdp_context            | Nested Object | PDP Context Details                                |
+| volume                 | Nested Object | Volume consumed in PDP Context                     |
+| volume.rx              | Number with up to 6 decimal places | Downstream Volume in MB                            |
+| volume.tx              | Number with up to 6 decimal places | Upstream Volume in MB.                             |
+| volume.total           | Number with up to 6 decimal places | Total volume                                       |
+	
+	
+#### PDP Context
+
+| Property                      | Format        | Description                                        |
+|:------------------------------|:--------------|:---------------------------------------------------|
+| pdp_context_id                | String        | Unique identifier of this PDP context              |
+| tunnel_created                | Timestamp     | Date/time when this PDP context was created        |
+| gtp_version                   | String        | GTP Version, 1 or 2                                |
+| ggsn_control_plane_ip_address | String        | IP Address of GGSN/PGW Control Plane               |
+| ggsn_data_plane_ip_address    | String        | IP Address of GGSN/PGW Data Plane                  |
+| sgsn_control_plane_ip_address | String        | IP Address of SGSN/SGW Control Plane               |
+| sgsn_data_plane_ip_address    | String        | IP Address of SGSN/SGW Data Plane                  |
+| region                        | String        | Region where Data Plane is located                 |
+| breakout_ip                   | String        | IP Address used for Internet Breakout              |
+| apn                           | String        | Access Point Name (APN)                            |
+| nsapi                         | Integer       | Network Service Access Point Identifier (NSAPI)    |
+| ue_ip_address                 | String        | IP address assigned to Endpoint                    |
+| imeisv                        | String        | IMEISV                                             |
+| mcc                           | String        | Mobile Country Code (MCC)                          |
+| mnc                           | String        | Mobile Network Code (MNC)                          |
+| lac                           | Integer       | Location Area Code (LAC)                           |
+| sac                           | Integer       | Service Area code (SAC)                            |
+| rac                           | Integer       | Routing Area code (RAC)                            |
+| ci                            | Integer       | Cell Identification (CI)                           |
+| rat_type                      | Integer       | Radio Access Type (RAT) (1=3G, 2=2G, 3=WLAN, 4=GAN, 5=HSPA+, 6=4G) |
+
 
 #### Organisation Object
 
@@ -344,6 +376,37 @@ Where available the data streamer will send additional details, which are depend
 		"detail": {
 			"id": 48,
 			"name": "SFR Cegetel",
+			"volume": {
+				"rx": 0.012671,
+				"tx": 0.01148,
+				"total": 0.024151
+			},
+			"pdp_context": {
+				"mcc": "310",
+				"tunnel_created": "2017-12-11T05:49:29",
+				"ggsn_control_plane_ip_address": "185.57.216.37",
+				"pdp_context_id": "162094787",
+				"imeisv": "8988303001234567890",
+				"region": "eu-west-1",
+				"lac": 40484,
+				"sac": 61142,
+				"rat_type": 1,
+				"gtp_version": "1",
+				"ue_ip_address": "100.105.197.47",
+				"mnc": "260",
+				"sgsn_data_plane_ip_address": "216.155.166.169",
+				"ci": null,
+				"apn": null,
+				"tx_teid_control_plane": 2667756875,
+				"rx_teid": 2720724,
+				"rac": null,
+				"imsi": "90143012345678912345",
+				"sgsn_control_plane_ip_address": "216.155.165.232",
+				"nsapi": 6,
+				"breakout_ip": null,
+				"ggsn_data_plane_ip_address": "185.57.216.37",
+				"tx_teid_data_plane": 3095978
+			},
 			"country": {
 				"id": 68,
 				"name": "France",
