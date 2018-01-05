@@ -49,7 +49,7 @@ If you choose to implement the EMnify API on your server then EDS will post data
 
 ## Bulk-Mode
 
-If you select EMnify API in bulk-mode each HTTP Post will include an array of one or more object like defined below.
+If you select EMnify API in bulk-mode each HTTP Post will include an array of one or more objects like defined below.
 
 ### Event Data
 
