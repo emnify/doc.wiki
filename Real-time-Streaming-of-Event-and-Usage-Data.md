@@ -47,6 +47,10 @@ You can create up to 3 data stream that will run in parallel, e.g. you can have 
 
 If you choose to implement the EMnify API on your server then EDS will post data with the following JSON object:
 
+## Bulk-Mode
+
+If you select EMnify API in bulk-mode each HTTP Post will include an array of one or more object like defined below.
+
 ### Event Data
 
 #### Generic Event Data
