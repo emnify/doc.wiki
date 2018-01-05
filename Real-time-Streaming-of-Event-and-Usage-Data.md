@@ -24,6 +24,7 @@ To configure a new data stream please perform the following actions:
 
 * choose the API type, which can be
     * EMnify API
+    * EMnify API (Bulk-mode)
     * keen.io
     * DataDog
     * AWS Kinesis
