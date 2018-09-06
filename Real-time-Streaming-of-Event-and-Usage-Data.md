@@ -610,3 +610,11 @@ Shortly after the stream is created you will see CSV files arriving in your S3 b
 * Filename format **cdr_YYYYMMDD_HHmmss.csv** will be used for usage data
 
 ![EDS S3 bucket](images/eds_s3_bucket_sample.png)
+
+### Salesforce
+
+* Create a new event stream in your Salesforce account
+* Select a Salesforce API host
+* You need your Client id, Client Secret and a Refresh Token
+
+![EDS S3 add stream ](images/eds_salesforce_add_data_stream.png)
