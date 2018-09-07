@@ -613,8 +613,30 @@ Shortly after the stream is created you will see CSV files arriving in your S3 b
 
 ### Salesforce
 
-* Create a new event stream in your Salesforce account
-* Select a Salesforce API host
-* You need your Client id, Client Secret and a Refresh Token
+With the data streamer Salesforce configuration you are able to stream your event data into your Salesforce account.
+
+The Salesforce concept that is applied here are Platform Events, a concept made for streaming data between external apps and Salesforce.
+You will find more information to Platform Events and how to implement them in the link below.
+https://resources.docs.salesforce.com/212/latest/en-us/sfdc/pdf/platform_events.pd
+
+Use cases can be delegating customer notifications to Salesforce by sending events like threshold / limit reaches / sim activation 
+to your Salesforce account and apply rules there to process them following corporate standards.
+
+You should consider configuring this data streamer type for selected event types only as there are limits on the number of 
+events supported. For example Location Updates or PDP Contexts can be extremly frequent events and probably 
+not the typical use-case to process in Salesforce.
+
+To prepare your Salesforce system to receive our event stream you need to perform the following steps:
+
+* Setup a connected app in salesfoce which will provide your client id and client secret
+* Obtain a refresh token via Oauth2 to grant the data streamer access to you Salesforce platform event stream
+* Create a new platform event in your Salesforce account 
+
+Afterwards add the following custom fields and assign them to your previously created platform event.
+
+![EDS Salesforce fields ](images/eds_salesforce_fields.png)
+
+Now you can configure you Salesforce event stream in EUI.
+Your platform event name will be reflected as event stream name.
 
 ![EDS S3 add stream ](images/eds_salesforce_add_data_stream.png)
