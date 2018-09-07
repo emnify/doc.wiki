@@ -617,6 +617,7 @@ With the data streamer Salesforce configuration you are able to stream your even
 
 The Salesforce concept that is applied here are Platform Events, a concept made for streaming data between external apps and Salesforce.
 You will find more information to Platform Events and how to implement them in the link below.
+
 https://resources.docs.salesforce.com/212/latest/en-us/sfdc/pdf/platform_events.pd
 
 Use cases can be delegating customer notifications to Salesforce by sending events like threshold / limit reaches / sim activation 
