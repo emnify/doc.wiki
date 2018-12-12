@@ -189,7 +189,11 @@ Where available the data streamer will send additional details, which are depend
 |            12 | Organisation blocked              |
 |            13 | Support Access                    |
 |            14 | Multi-factor Authentication       |
-|            15 | SMS API Callback                  |
+|            15 | Purge location                    |
+|            16 | Purge GPRS location               |
+|            17 | Self-Signup                       |
+|            18 | Threshold reached                 |
+|            19 | Quota used up                     |
 
 #### Severity Levels
 
