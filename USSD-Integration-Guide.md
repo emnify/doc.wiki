@@ -120,7 +120,7 @@ To initiate NI USSD dialog your Business Application sends a HTTP message contai
 The chosen USSD Gateway generates a session-id and forwards it to the EMnify platform which in turn sends a HTTP successful response containing the session-id to the Business Application.
 Simultaneously, the USSD Gateway initiates an USSD outgoing dialog with the core network. After that the dialog continues without EMnify's Platform involvement as in the MO case but with the difference of the `ussd-end` messages from the Business Application which in this case are empty. In fact, in order to close the dialog the Business Application needs to send only 200 OK without any message body.
 
-###Request type messages
+### Request type messages
 The format of the JSON body for initial NI USSD dialog is:
 
     { 
@@ -201,7 +201,7 @@ When the dialog is terminated abnormally from the MS side the USSD Gateway sends
       }
     }
 
-###Notification type messages
+### Notification type messages
 The format of the JSON body for initial NI USSD notification dialog is:
 
     { 
